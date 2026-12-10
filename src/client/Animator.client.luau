@@ -71,7 +71,7 @@ RunService.RenderStepped:Connect(function()
 		end
 		local age = now - e.born
 		local pos = e.base.Position
-		if (pos - camPos).Magnitude > 220 and age > DROP_TIME then
+		if (pos - camPos).Magnitude > 120 and age > DROP_TIME then
 			continue
 		end
 		local offset = Vector3.new(0, math.sin(now * 2 + e.phase) * 0.25, 0)

@@ -451,7 +451,7 @@ local function applyState(st: any)
 	if st.qualityCost == nil then
 		local nextTier = st.spawnTier + 1
 		qualityBtn.Text = if nextTier <= Config.MAX_TIER
-			then "Better Meteors\nReach tier " .. math.min(Config.MAX_TIER, nextTier + 3)
+			then "Better Meteors\nNeed best tier " .. math.min(Config.MAX_TIER, nextTier + 4)
 			else "Better Meteors\nMAX"
 		setAffordable(qualityBtn, false)
 	else

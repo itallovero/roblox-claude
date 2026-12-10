@@ -12,7 +12,7 @@ local Economy = require(Shared.Economy)
 local MeteorVisuals = {}
 
 function MeteorVisuals.size(tier: number): number
-	return math.min(6.2, 2.2 + tier * 0.12)
+	return math.min(5.6, 3 + tier * 0.08)
 end
 
 local function ball(model: Model, name: string, d: number, cf: CFrame, color: Color3, material: Enum.Material, transparency: number?): Part
@@ -70,6 +70,11 @@ local function craters(model: Model, core: Part, color: Color3, count: number, r
 end
 
 local function light(parent: Instance, color: Color3, range: number, brightness: number)
+	-- Performance: real lights only on rare high tiers (Neon/ForceField already glow via bloom).
+	local tier = (parent.Parent and parent.Parent:GetAttribute("Tier")) or 99
+	if tier < 11 then
+		return
+	end
 	local l = Instance.new("PointLight")
 	l.Color = color
 	l.Range = range
@@ -79,6 +84,7 @@ local function light(parent: Instance, color: Color3, range: number, brightness:
 end
 
 local function particles(parent: Instance, color: Color3, size: number, rate: number, speed: number)
+	rate = math.max(2, rate * 0.4)
 	local fx = Instance.new("ParticleEmitter")
 	fx.Color = ColorSequence.new(color, lighter(color, 0.6))
 	fx.LightEmission = 1
@@ -99,6 +105,7 @@ function MeteorVisuals.build(tier: number, cf: CFrame, scale: number?): Model
 	local rng = Random.new(tier * 7919)
 	local model = Instance.new("Model")
 	model.Name = "Meteor_T" .. tier
+	model:SetAttribute("Tier", tier)
 	local core: Part
 
 	if tier <= 3 then -- rocks
@@ -189,19 +196,27 @@ function MeteorVisuals.create(tier: number, position: Vector3, parent: Instance,
 	model:SetAttribute("Drop", animate)
 
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(120, 36)
+	bb.Size = UDim2.fromOffset(34, 34)
 	bb.StudsOffset = Vector3.new(0, s / 2 + 1.4, 0)
-	bb.MaxDistance = 55
+	bb.MaxDistance = 45
 	bb.LightInfluence = 0
 	local label = Instance.new("TextLabel")
 	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
+	label.BackgroundTransparency = 0.15
+	label.BackgroundColor3 = Color3.fromRGB(25, 15, 50)
 	label.TextColor3 = Color3.new(1, 1, 1)
-	label.TextStrokeTransparency = 0.2
+	label.TextStrokeTransparency = 0.4
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(1, 0)
+	round.Parent = label
+	local ring = Instance.new("UIStroke")
+	ring.Color = (Config.TIERS[tier] or Config.TIERS[1]).color
+	ring.Thickness = 2
+	ring.Parent = label
 	label.Font = Enum.Font.FredokaOne
 	label.TextScaled = true
 	label.RichText = true
-	label.Text = string.format("<b>%d</b> · +%s/s", tier, Economy.format(Economy.incomeOfTier(tier)))
+	label.Text = tostring(tier)
 	label.Parent = bb
 	bb.Adornee = model.PrimaryPart
 	bb.Parent = model

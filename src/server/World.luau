@@ -196,11 +196,6 @@ local function buildPlot(index: number, parent: Instance): Plot
 				Color = Color3.fromHSV((index - 1) / World.PLOT_COUNT + k * 0.04, 0.6, 1),
 				CanCollide = false,
 			})
-			local glow = Instance.new("PointLight")
-			glow.Color = crystal.Color
-			glow.Range = 8
-			glow.Brightness = 1
-			glow.Parent = crystal
 			crystal.Parent = model
 		end
 	end
