@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MarketplaceService = game:GetService("MarketplaceService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
+local SocialService = game:GetService("SocialService")
+local AvatarEditorService = game:GetService("AvatarEditorService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"))
@@ -161,8 +163,8 @@ end)
 ----------------------------------------------------------------------
 local left = Instance.new("Frame")
 left.BackgroundTransparency = 1
-left.Size = UDim2.fromOffset(130, 220)
-left.Position = UDim2.new(0, 10, 0.5, -110)
+left.Size = UDim2.fromOffset(130, 370)
+left.Position = UDim2.new(0, 10, 0.5, -185)
 left.Parent = gui
 local ll = Instance.new("UIListLayout")
 ll.Padding = UDim.new(0, 8)
@@ -170,6 +172,22 @@ ll.Parent = left
 local shopBtn = button(left, "🛒 SHOP", Color3.fromRGB(255, 190, 40), UDim2.fromOffset(130, 64), UDim2.new())
 local dailyBtn = button(left, "🎁 Daily", Color3.fromRGB(70, 200, 200), UDim2.fromOffset(130, 64), UDim2.new())
 local boostBtn = button(left, "⚡ 3x Boost", Color3.fromRGB(220, 80, 255), UDim2.fromOffset(130, 64), UDim2.new())
+
+local giftBtn = button(left, "🎁 Gift", Color3.fromRGB(255, 110, 150), UDim2.fromOffset(130, 64), UDim2.new())
+local inviteBtn = button(left, "👋 Invite", Color3.fromRGB(80, 150, 255), UDim2.fromOffset(130, 64), UDim2.new())
+giftBtn.Activated:Connect(function()
+	Action:FireServer("claimGift")
+end)
+inviteBtn.Activated:Connect(function()
+	local ok, can = pcall(SocialService.CanSendGameInviteAsync, SocialService, player)
+	if ok and can then
+		pcall(SocialService.PromptGameInvite, SocialService, player)
+	end
+end)
+task.spawn(function()
+	local ok, can = pcall(SocialService.CanSendGameInviteAsync, SocialService, player)
+	inviteBtn.Visible = ok and can == true
+end)
 
 dailyBtn.Activated:Connect(function()
 	Action:FireServer("claimDaily")
@@ -324,6 +342,7 @@ end)
 -- State binding
 ----------------------------------------------------------------------
 local confirmRebirthUntil = 0
+local favoritePrompted = false
 local lastState: any = nil
 
 rebirthBtn.Activated:Connect(function()
@@ -395,7 +414,25 @@ StateRemote.OnClientEvent:Connect(function(st)
 		setAffordable(rebirthBtn, false)
 	end
 
-	dailyBtn.Text = if st.dailyReady then "🎁 Daily!" else "🎁 Day " .. st.streak
+	dailyBtn.Text = if st.dailyReady then "📅 Daily!" else "📅 Day " .. st.streak
+	if st.giftWait == nil then
+		giftBtn.Visible = false
+	elseif st.giftWait <= 0 then
+		giftBtn.Visible = true
+		giftBtn.Text = "🎁 CLAIM!"
+		setAffordable(giftBtn, true)
+	else
+		giftBtn.Visible = true
+		giftBtn.Text = string.format("🎁 %d:%02d", st.giftWait // 60, st.giftWait % 60)
+		setAffordable(giftBtn, false)
+	end
+	-- Ask once per session to favorite after real engagement (merges >= 30)
+	if not favoritePrompted and st.merges >= 30 then
+		favoritePrompted = true
+		task.delay(2, function()
+			pcall(AvatarEditorService.PromptSetFavorite, AvatarEditorService, game.PlaceId, Enum.AvatarItemType.Asset, true)
+		end)
+	end
 	setAffordable(dailyBtn, st.dailyReady)
 
 	for key, b in passButtons do
@@ -422,7 +459,7 @@ StateRemote.OnClientEvent:Connect(function(st)
 	end
 end)
 
--- Daily button pulse
+-- Daily/gift button pulse
 task.spawn(function()
 	while true do
 		task.wait(0.6)
@@ -430,6 +467,11 @@ task.spawn(function()
 			dailyBtn.Rotation = if dailyBtn.Rotation == 0 then 4 else 0
 		else
 			dailyBtn.Rotation = 0
+		end
+		if lastState and lastState.giftWait == 0 then
+			giftBtn.Rotation = if giftBtn.Rotation == 0 then -4 else 0
+		else
+			giftBtn.Rotation = 0
 		end
 	end
 end)

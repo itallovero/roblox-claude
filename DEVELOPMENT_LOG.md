@@ -24,6 +24,8 @@
 | 16:26 | Publicada versão com monetização ativa | `{"versionNumber":4}` |
 
 | 17:24:49 | **Experiência pública** (intervenção humana 1); público 16+ | GET universe: `visibility=PUBLIC` |
+| 17:51 | Fim da intervenção humana 1 (declarado pelo organizador) | `HUMAN_INTERVENTIONS.md` |
+| 18:05 | **v0.2 publicada**: presentes por tempo jogado (9 marcos até 65 min, para aumentar o tempo de sessão), ranking global (OrderedDataStore) no hub, botão de convidar amigos (SocialService), pedido de favorito após 30 fusões, correção dos eventos de economia do Analytics (transactionType como string) | smoke test 19/19 |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).

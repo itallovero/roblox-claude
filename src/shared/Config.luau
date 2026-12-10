@@ -21,6 +21,9 @@ Config.AUTO_MERGE_INTERVAL = 1.5
 Config.OFFLINE_CAP_SECONDS = 2 * 60 * 60
 Config.OFFLINE_RATE = 0.25
 
+-- Playtime gifts (minutes since join). Every 3rd gift is a free 5-minute 3x boost.
+Config.PLAYTIME_GIFTS = { 2, 5, 9, 14, 20, 28, 38, 50, 65 }
+
 -- Tiers: names and colors are original to this project.
 Config.TIERS = {
 	{ name = "Pebble", color = Color3.fromRGB(150, 140, 130) },

@@ -14,6 +14,8 @@ local World = require(script.Parent.World)
 local Visuals = require(script.Parent.MeteorVisuals)
 
 World.build()
+local Leaderboard = require(script.Parent.Leaderboard)
+Leaderboard.start()
 
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
@@ -44,6 +46,8 @@ type Session = {
 	rebirthStat: IntValue,
 	bestStat: IntValue,
 	connections: { RBXScriptConnection },
+	joinedAt: number,
+	giftsClaimed: number,
 }
 
 local sessions: { [Player]: Session } = {}
@@ -63,7 +67,7 @@ local function logFunnel(player: Player, step: number, name: string)
 	end)
 end
 
-local function logEconomy(player: Player, source: boolean, amount: number, balance: number, transactionType: any, sku: string?)
+local function logEconomy(player: Player, source: boolean, amount: number, balance: number, transactionType: string, sku: string?)
 	pcall(function()
 		AnalyticsService:LogEconomyEvent(
 			player,
@@ -71,7 +75,7 @@ local function logEconomy(player: Player, source: boolean, amount: number, balan
 			"Cash",
 			math.clamp(amount, 0, 1e15),
 			math.clamp(balance, 0, 1e15),
-			transactionType,
+			(Enum.AnalyticsEconomyTransactionType :: any)[transactionType].Name,
 			sku
 		)
 	end)
@@ -297,6 +301,11 @@ local function pushState(s: Session)
 		streak = p.streak,
 		merges = p.totalMerges,
 		tutorialDone = p.tutorialDone,
+		giftIndex = s.giftsClaimed + 1,
+		giftTotal = #Config.PLAYTIME_GIFTS,
+		giftWait = if Config.PLAYTIME_GIFTS[s.giftsClaimed + 1]
+			then math.max(0, math.ceil(Config.PLAYTIME_GIFTS[s.giftsClaimed + 1] * 60 - (os.clock() - s.joinedAt)))
+			else nil,
 	})
 	s.cashStat.Value = Economy.format(p.cash)
 end
@@ -314,7 +323,7 @@ local function spend(s: Session, cost: number?, sku: string): boolean
 		return false
 	end
 	s.profile.cash -= cost
-	logEconomy(s.player, false, cost, s.profile.cash, Enum.AnalyticsEconomyTransactionType.Shop, sku)
+	logEconomy(s.player, false, cost, s.profile.cash, "Shop", sku)
 	s.dirty = true
 	return true
 end
@@ -406,6 +415,25 @@ function Actions.rebirth(s: Session)
 	s.dirty = true
 end
 
+function Actions.claimGift(s: Session)
+	local minutes = Config.PLAYTIME_GIFTS[s.giftsClaimed + 1]
+	if not minutes or os.clock() - s.joinedAt < minutes * 60 then
+		return
+	end
+	s.giftsClaimed += 1
+	local idx = s.giftsClaimed
+	if idx % 3 == 0 then
+		s.profile.boostUntil = math.max(os.time(), s.profile.boostUntil) + 5 * 60
+		notify(s.player, "Gift: FREE 3x boost for 5 minutes!", "reward")
+	else
+		local reward = math.max(200 * idx, incomePerSecond(s) * 45 * idx)
+		addCash(s, reward)
+		logEconomy(s.player, true, reward, s.profile.cash, "TimedReward", "PlaytimeGift" .. idx)
+		notify(s.player, "Gift: +" .. Economy.format(reward) .. " cash!", "reward")
+	end
+	logFunnel(s.player, 10 + idx, "Playtime gift " .. idx)
+end
+
 function Actions.claimDaily(s: Session)
 	local p = s.profile
 	local day = math.floor(os.time() / 86400)
@@ -420,7 +448,7 @@ function Actions.claimDaily(s: Session)
 	p.lastDailyDay = day
 	local reward = Economy.dailyReward(p.streak, incomePerSecond(s))
 	addCash(s, reward)
-	logEconomy(s.player, true, reward, p.cash, Enum.AnalyticsEconomyTransactionType.Onboarding, "Daily")
+	logEconomy(s.player, true, reward, p.cash, "Onboarding", "Daily")
 	notify(s.player, string.format("Day %d reward: +%s cash!", p.streak, Economy.format(reward)), "reward")
 end
 
@@ -503,7 +531,7 @@ local function grantProduct(s: Session, key: string): boolean
 	if prod.kind == "cash" then
 		local amount = math.max(250 * prod.minutes, incomePerSecond(s) * 60 * prod.minutes)
 		addCash(s, amount)
-		logEconomy(s.player, true, amount, s.profile.cash, Enum.AnalyticsEconomyTransactionType.IAP, key)
+		logEconomy(s.player, true, amount, s.profile.cash, "IAP", key)
 		notify(s.player, "+" .. Economy.format(amount) .. " cash!", "reward")
 	elseif prod.kind == "boost" then
 		s.profile.boostUntil = math.max(os.time(), s.profile.boostUntil) + prod.seconds
@@ -617,6 +645,8 @@ local function onPlayerAdded(player: Player)
 		rebirthStat = reb,
 		bestStat = best,
 		connections = {},
+		joinedAt = os.clock(),
+		giftsClaimed = 0,
 	}
 	sessions[player] = s
 	profile.sessions += 1
@@ -667,6 +697,7 @@ end
 local function onPlayerRemoving(player: Player)
 	local s = sessions[player]
 	if s then
+		task.spawn(Leaderboard.submit, player, s.profile)
 		sessions[player] = nil
 		for _, c in s.connections do
 			c:Disconnect()
@@ -755,6 +786,7 @@ task.spawn(function()
 			if s.dirty then
 				s.dirty = false
 				task.spawn(DataService.save, player)
+				task.spawn(Leaderboard.submit, player, s.profile)
 			end
 		end
 	end

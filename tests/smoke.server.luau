@@ -9,6 +9,8 @@ if ok then
 	check("8 plots", #workspace.Plots:GetChildren() == 8, #workspace.Plots:GetChildren())
 	check("remotes", game.ReplicatedStorage.Remotes:FindFirstChild("Action") ~= nil)
 	check("map built", workspace.Map:FindFirstChild("MotherMeteor") ~= nil)
+	check("leaderboard", workspace.Map:FindFirstChild("Leaderboard") ~= nil)
+	check("gift action", Game.Actions.claimGift ~= nil)
 	local Visuals = require(game.ServerScriptService.Server.MeteorVisuals)
 	local vok, err = pcall(function()
 		for t = 1, 35 do
