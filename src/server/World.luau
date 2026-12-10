@@ -175,10 +175,35 @@ local function buildPlot(index: number, parent: Instance): Plot
 		Name = "Base",
 		Size = Vector3.new(w, 1, d),
 		CFrame = origin,
-		Material = Enum.Material.SmoothPlastic,
-		Color = Color3.fromRGB(45, 40, 75),
+		Material = Enum.Material.Slate,
+		Color = Color3.fromRGB(38, 30, 66),
 	})
 	base.Parent = model
+
+	-- Corner crystals
+	local crng = Random.new(index * 31)
+	for _, corner in { Vector3.new(1, 0, 1), Vector3.new(-1, 0, 1), Vector3.new(1, 0, -1), Vector3.new(-1, 0, -1) } do
+		for k = 1, 3 do
+			local h = crng:NextNumber(4, 9)
+			local crystal = part({
+				Name = "Crystal",
+				Size = Vector3.new(1.4, h, 1.4),
+				CFrame = origin
+					* CFrame.new(corner.X * (w / 2 - 2) + crng:NextNumber(-1.2, 1.2), h / 2, corner.Z * (d / 2 - 2) + crng:NextNumber(-1.2, 1.2))
+					* CFrame.Angles(crng:NextNumber(-0.35, 0.35), crng:NextNumber(0, 3), crng:NextNumber(-0.35, 0.35)),
+				Material = Enum.Material.Glass,
+				Transparency = 0.15,
+				Color = Color3.fromHSV((index - 1) / World.PLOT_COUNT + k * 0.04, 0.6, 1),
+				CanCollide = false,
+			})
+			local glow = Instance.new("PointLight")
+			glow.Color = crystal.Color
+			glow.Range = 8
+			glow.Brightness = 1
+			glow.Parent = crystal
+			crystal.Parent = model
+		end
+	end
 
 	-- Neon border
 	local borderColor = Color3.fromHSV((index - 1) / World.PLOT_COUNT, 0.7, 1)
@@ -221,7 +246,7 @@ local function buildPlot(index: number, parent: Instance): Plot
 		local pad = part({
 			Name = "Slot" .. i,
 			Shape = Enum.PartType.Cylinder,
-			Size = Vector3.new(0.3, 5.5, 5.5),
+			Size = Vector3.new(0.25, 6, 6),
 			CFrame = CFrame.new(p) * CFrame.Angles(0, 0, math.rad(90)),
 			Material = Enum.Material.Neon,
 			Color = Color3.fromRGB(60, 55, 90),
@@ -229,6 +254,16 @@ local function buildPlot(index: number, parent: Instance): Plot
 			CanCollide = false,
 		})
 		pad.Parent = model
+		local inner = part({
+			Name = "SlotInner",
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(0.3, 5, 5),
+			CFrame = CFrame.new(p) * CFrame.Angles(0, 0, math.rad(90)),
+			Material = Enum.Material.SmoothPlastic,
+			Color = Color3.fromRGB(22, 16, 40),
+			CanCollide = false,
+		})
+		inner.Parent = model
 		pads[i] = pad
 	end
 

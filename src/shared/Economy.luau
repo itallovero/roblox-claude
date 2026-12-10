@@ -70,8 +70,19 @@ function Economy.rebirthTier(rebirths: number, baseTier: number, step: number): 
 	return baseTier + rebirths * step
 end
 
-function Economy.multiplier(rebirths: number, rebirthBonus: number, doubleCash: boolean, vip: boolean, boost: number): number
+function Economy.multiplier(
+	rebirths: number,
+	rebirthBonus: number,
+	doubleCash: boolean,
+	vip: boolean,
+	boost: number,
+	codexTier: number?,
+	codexBonus: number?
+): number
 	local m = rebirthBonus ^ rebirths
+	if codexTier and codexBonus then
+		m *= 1 + math.max(0, codexTier - 1) * codexBonus
+	end
 	if doubleCash then
 		m *= 2
 	end

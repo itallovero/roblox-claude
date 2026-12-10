@@ -2,6 +2,7 @@
 -- Meteor Merge: authoritative game server. Original work, EXP-002.
 
 local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MarketplaceService = game:GetService("MarketplaceService")
 local AnalyticsService = game:GetService("AnalyticsService")
@@ -36,7 +37,8 @@ type Session = {
 	player: Player,
 	profile: DataService.Profile,
 	plot: World.Plot,
-	parts: { [number]: BasePart },
+	parts: { [number]: Model },
+	trophy: Model?,
 	selected: number?,
 	spawnClock: number,
 	autoClock: number,
@@ -54,6 +56,7 @@ type Session = {
 
 local sessions: { [Player]: Session } = {}
 local onMeteorClicked: (Session, number) -> ()
+local stormUntil = 0
 
 ----------------------------------------------------------------------
 -- helpers
@@ -104,7 +107,9 @@ local function multiplier(s: Session, includeBoost: boolean): number
 		Config.REBIRTH_BONUS,
 		s.passes.DoubleCash == true,
 		s.passes.VIP == true,
-		if includeBoost then boostMult(s) else 1
+		if includeBoost then boostMult(s) else 1,
+		s.profile.bestTierEver,
+		Config.CODEX_BONUS
 	)
 end
 
@@ -118,6 +123,65 @@ end
 
 local function slotTier(s: Session, i: number): number?
 	return s.profile.slots[tostring(i)]
+end
+
+local function updateTrophy(s: Session)
+	if s.trophy then
+		s.trophy:Destroy()
+		s.trophy = nil
+	end
+	local tier = s.profile.bestTierEver
+	local plot = s.plot
+	local maxSlots = Config.BASE_SLOTS + Config.MAX_BOUGHT_SLOTS + Config.PASS_EXTRA_SLOTS
+	local depth = math.ceil(maxSlots / Config.SLOT_COLUMNS) * Config.SLOT_SPACING + 6
+	local m = Visuals.build(tier, plot.origin * CFrame.new(0, 22, -depth / 2 - 1), 2.4)
+	m.Name = "Trophy"
+	local bb = Instance.new("BillboardGui")
+	bb.Size = UDim2.fromOffset(260, 50)
+	bb.StudsOffset = Vector3.new(0, Visuals.size(tier) * 1.4 + 2, 0)
+	bb.MaxDistance = 250
+	bb.LightInfluence = 0
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.fromScale(1, 1)
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextScaled = true
+	l.TextColor3 = Config.TIERS[tier].color
+	l.TextStrokeTransparency = 0
+	l.Text = s.player.DisplayName .. "'s " .. Config.TIERS[tier].name
+	l.Parent = bb
+	bb.Adornee = m.PrimaryPart
+	bb.Parent = m
+	CollectionService:AddTag(m, "Trophy")
+	m.Parent = workspace.Meteors
+	s.trophy = m
+end
+
+local function updateTitle(s: Session)
+	local head = s.player.Character and s.player.Character:FindFirstChild("Head")
+	if not head then
+		return
+	end
+	local old = head:FindFirstChild("CosmicTitle")
+	if old then
+		old:Destroy()
+	end
+	local tier = s.profile.bestTierEver
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "CosmicTitle"
+	bb.Size = UDim2.fromOffset(200, 28)
+	bb.StudsOffset = Vector3.new(0, if s.passes.VIP then 4 else 2.8, 0)
+	bb.MaxDistance = 80
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.fromScale(1, 1)
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextScaled = true
+	l.TextStrokeTransparency = 0
+	l.TextColor3 = Config.TIERS[tier].color
+	l.Text = "✦ " .. Config.TIERS[tier].name .. " Owner"
+	l.Parent = bb
+	bb.Parent = head
 end
 
 local function setSlot(s: Session, i: number, tier: number?)
@@ -146,8 +210,17 @@ local function setSlot(s: Session, i: number, tier: number?)
 			s.bestStat.Value = tier
 			if tier > s.profile.bestTierEver then
 				s.profile.bestTierEver = tier
+				updateTrophy(s)
+				updateTitle(s)
+				if tier >= 8 then
+					for _, other in sessions do
+						if other ~= s then
+							notify(other.player, s.player.DisplayName .. " discovered " .. Config.TIERS[tier].name .. "!", "info")
+						end
+					end
+				end
 				if tier >= 5 then
-					notify(s.player, "NEW DISCOVERY: " .. Config.TIERS[tier].name .. "!", "discovery")
+					notify(s.player, "NEW DISCOVERY: " .. Config.TIERS[tier].name .. "! Codex bonus +" .. math.floor(Config.CODEX_BONUS * 100) .. "% income", "discovery")
 				end
 			end
 		end
@@ -288,6 +361,9 @@ local function pushState(s: Session)
 		spawnCost = Economy.spawnUpgradeCost(p.spawnLevel),
 		quality = p.quality,
 		spawnTier = p.quality + 1,
+		codex = p.bestTierEver,
+		codexBonus = (p.bestTierEver - 1) * Config.CODEX_BONUS,
+		stormLeft = math.max(0, math.ceil(stormUntil - os.clock())),
 		qualityCost = Economy.qualityUpgradeCost(p.quality, p.bestTier, Config.MAX_TIER),
 		buyCost = Economy.buyMeteorCost(p.quality),
 		slotCost = Economy.slotCost(p.boughtSlots, Config.MAX_BOUGHT_SLOTS),
@@ -642,6 +718,7 @@ local function onPlayerAdded(player: Player)
 		profile = profile,
 		plot = plot,
 		parts = {},
+		trophy = nil,
 		selected = nil,
 		spawnClock = 0,
 		autoClock = 0,
@@ -687,6 +764,7 @@ local function onPlayerAdded(player: Player)
 				root.CFrame = plot.origin * CFrame.new(0, 5, 30)
 			end
 			refreshPasses(s)
+			updateTitle(s)
 		end)
 	)
 	if player.Character then
@@ -695,6 +773,8 @@ local function onPlayerAdded(player: Player)
 			root.CFrame = plot.origin * CFrame.new(0, 5, 30)
 		end
 	end
+	updateTrophy(s)
+	updateTitle(s)
 
 	Stats.add("joins")
 	if profile.sessions == 1 then
@@ -716,6 +796,9 @@ local function onPlayerRemoving(player: Player)
 		end
 		for _, p in s.parts do
 			p:Destroy()
+		end
+		if s.trophy then
+			s.trophy:Destroy()
 		end
 		World.release(s.plot)
 		for _, pad in s.plot.slotPads do
@@ -775,6 +858,9 @@ task.spawn(function()
 		for _, s in sessions do
 			s.spawnClock += dt
 			local interval = Economy.spawnInterval(s.profile.spawnLevel, s.passes.VIP == true)
+			if os.clock() < stormUntil then
+				interval *= Config.STORM_SPAWN_FACTOR
+			end
 			if s.spawnClock >= interval then
 				s.spawnClock = 0
 				spawnMeteor(s, s.profile.quality + 1)
@@ -800,6 +886,17 @@ task.spawn(function()
 				task.spawn(DataService.save, player)
 				task.spawn(Leaderboard.submit, player, s.profile)
 			end
+		end
+	end
+end)
+
+-- Global meteor storm: every few minutes all players get much faster spawns for a short time.
+task.spawn(function()
+	while true do
+		task.wait(Config.STORM_EVERY)
+		stormUntil = os.clock() + Config.STORM_DURATION
+		for _, s in sessions do
+			notify(s.player, "☄️ METEOR STORM! Meteors fall 2.5x faster for 60s!", "discovery")
 		end
 	end
 end)

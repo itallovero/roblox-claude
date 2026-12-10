@@ -25,6 +25,14 @@ if ok then
 	check("meteor visuals all tiers", vok, err)
 	local plot = Game.World.claim({ DisplayName = "Tester" } :: any)
 	check("plot claim", plot ~= nil and #plot.slotPositions == 30, plot and #plot.slotPositions)
+	local bok, berr = pcall(function()
+		for t = 1, 35 do
+			local m = Visuals.build(t, CFrame.new(0, 50, t * 10), 2.4)
+			assert(m.PrimaryPart, "no primary " .. t)
+			m.Parent = workspace
+		end
+	end)
+	check("trophy build all tiers", bok, berr)
 end
 local Shared = game.ReplicatedStorage.Shared
 local Config = require(Shared.Config)

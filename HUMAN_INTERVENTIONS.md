@@ -49,3 +49,9 @@ Objetivo: validar o **cliente** (interface), que não pode ser testado pela Open
 5. Dizer em uma frase o que foi confuso ou feio.
 
 **P2 — (≈1 min)** Se ainda não foi feito: repositório GitHub → privado.
+
+---
+
+## Feedback não solicitado do organizador — 2026-12-10 ~18:55Z
+Registrado por transparência; dentro do período 1, que o organizador já tinha declarado encerrado. Conteúdo (paráfrase fiel): "a ideia é boa, mas a modelagem está feia, o progresso está confuso; qual a finalidade de ter novos planetas, o que a pessoa ganha em relação aos outros jogadores?"
+Tipo: avaliação de qualidade (crítica de produto), sem solução prescrita. As soluções abaixo foram decididas pelo agente (DECISION_LOG D-010).

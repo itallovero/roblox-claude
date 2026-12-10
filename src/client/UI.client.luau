@@ -120,7 +120,41 @@ top.Parent = gui
 local cashLabel = label(top, "$0", UDim2.new(1, -16, 0, 52), UDim2.fromOffset(8, 4), Color3.fromRGB(255, 225, 80))
 local incomeLabel = label(top, "+0/s", UDim2.new(1, -16, 0, 28), UDim2.fromOffset(8, 58), Color3.fromRGB(170, 255, 170))
 
-local boostLabel = label(gui, "", UDim2.fromOffset(300, 26), UDim2.new(0.5, -150, 0, 102), Color3.fromRGB(255, 140, 255))
+local boostLabel = label(gui, "", UDim2.fromOffset(420, 26), UDim2.new(0.5, -210, 0, 102), Color3.fromRGB(255, 140, 255))
+
+----------------------------------------------------------------------
+-- Goal panel: next discovery + codex progress (answers "what am I working toward?")
+----------------------------------------------------------------------
+local goal = Instance.new("Frame")
+goal.Size = UDim2.fromOffset(480, 78)
+goal.Position = UDim2.new(0.5, -240, 1, -86)
+goal.BackgroundColor3 = Color3.fromRGB(30, 18, 60)
+goal.BackgroundTransparency = 0.1
+corner(goal, 14)
+stroke(goal, Color3.fromRGB(140, 100, 255), 3)
+goal.Parent = gui
+local swatch = Instance.new("Frame")
+swatch.Size = UDim2.fromOffset(46, 46)
+swatch.Position = UDim2.fromOffset(10, 8)
+swatch.BackgroundColor3 = Color3.new(1, 1, 1)
+corner(swatch, 23)
+stroke(swatch, Color3.new(1, 1, 1), 2)
+swatch.Parent = goal
+local goalTitle = label(goal, "", UDim2.new(1, -72, 0, 28), UDim2.fromOffset(64, 4), Color3.fromRGB(255, 230, 120))
+goalTitle.TextXAlignment = Enum.TextXAlignment.Left
+local goalSub = label(goal, "", UDim2.new(1, -72, 0, 22), UDim2.fromOffset(64, 32), Color3.fromRGB(210, 210, 255))
+goalSub.TextXAlignment = Enum.TextXAlignment.Left
+local barBg = Instance.new("Frame")
+barBg.Size = UDim2.new(1, -20, 0, 12)
+barBg.Position = UDim2.new(0, 10, 1, -18)
+barBg.BackgroundColor3 = Color3.fromRGB(15, 8, 30)
+corner(barBg, 6)
+barBg.Parent = goal
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.fromScale(0, 1)
+barFill.BackgroundColor3 = Color3.fromRGB(120, 255, 160)
+corner(barFill, 6)
+barFill.Parent = barBg
 
 ----------------------------------------------------------------------
 -- Right action column
@@ -247,7 +281,7 @@ NotifyRemote.OnClientEvent:Connect(toast)
 ----------------------------------------------------------------------
 -- Tutorial hint
 ----------------------------------------------------------------------
-local hint = label(gui, "", UDim2.fromOffset(600, 40), UDim2.new(0.5, -300, 1, -110), Color3.fromRGB(255, 255, 160))
+local hint = label(gui, "", UDim2.fromOffset(600, 36), UDim2.new(0.5, -300, 1, -130), Color3.fromRGB(255, 255, 160))
 
 ----------------------------------------------------------------------
 -- Shop
@@ -379,6 +413,30 @@ local function applyState(st: any)
 	else
 		boostLabel.Text = ""
 	end
+	if st.stormLeft and st.stormLeft > 0 then
+		boostLabel.Text = boostLabel.Text .. (if boostLabel.Text ~= "" then "   " else "") .. "☄️ METEOR STORM " .. st.stormLeft .. "s"
+	end
+
+	-- Goal panel
+	local nextTier = math.min(Config.MAX_TIER, st.codex + 1)
+	local discovered = st.codex >= Config.MAX_TIER
+	local target = Config.TIERS[nextTier]
+	swatch.BackgroundColor3 = if discovered then Color3.fromRGB(255, 255, 160) else target.color
+	if discovered then
+		goalTitle.Text = "ALL 35 DISCOVERED! You are a Cosmic Legend"
+		goalSub.Text = "Keep rebirthing to climb the leaderboard"
+	else
+		goalTitle.Text = "NEXT DISCOVERY: " .. target.name
+		local need = Config.TIERS[nextTier - 1]
+		goalSub.Text = string.format(
+			"Merge two %s · Codex %d/%d = +%d%% income forever",
+			need.name,
+			st.codex,
+			Config.MAX_TIER,
+			math.floor(st.codexBonus * 100 + 0.5)
+		)
+	end
+	barFill.Size = UDim2.fromScale(st.codex / Config.MAX_TIER, 1)
 
 	local t, ok = costText("Buy " .. Config.TIERS[st.spawnTier].name, st.buyCost, st.cash)
 	buyBtn.Text = t

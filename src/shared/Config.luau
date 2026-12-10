@@ -64,6 +64,14 @@ Config.TIERS = {
 }
 Config.MAX_TIER = #Config.TIERS
 
+-- Codex: each tier ever discovered gives permanent +5% income (survives rebirth)
+Config.CODEX_BONUS = 0.05
+
+-- Meteor storm (server-wide event)
+Config.STORM_EVERY = 8 * 60
+Config.STORM_DURATION = 60
+Config.STORM_SPAWN_FACTOR = 0.4
+
 -- Rebirth
 Config.REBIRTH_BASE_TIER = 15 -- tier needed for first rebirth
 Config.REBIRTH_TIER_STEP = 1 -- each rebirth needs +1 tier
