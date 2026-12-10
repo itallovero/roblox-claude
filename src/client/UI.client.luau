@@ -198,7 +198,7 @@ end)
 local left = Instance.new("Frame")
 left.BackgroundTransparency = 1
 left.Size = UDim2.fromOffset(130, 370)
-left.Position = UDim2.new(0, 10, 0.5, -185)
+left.Position = UDim2.new(0, 10, 0.5, -120)
 left.Parent = gui
 local ll = Instance.new("UIListLayout")
 ll.Padding = UDim.new(0, 8)
@@ -226,6 +226,42 @@ end)
 dailyBtn.Activated:Connect(function()
 	Action:FireServer("claimDaily")
 end)
+
+----------------------------------------------------------------------
+-- Missions panel (top-left)
+----------------------------------------------------------------------
+local missions = Instance.new("Frame")
+missions.Size = UDim2.fromOffset(290, 150)
+missions.Position = UDim2.fromOffset(10, 54)
+missions.BackgroundColor3 = Color3.fromRGB(30, 18, 60)
+missions.BackgroundTransparency = 0.15
+corner(missions, 12)
+stroke(missions, Color3.fromRGB(90, 200, 255), 2)
+missions.Parent = gui
+label(missions, "MISSIONS", UDim2.new(1, -12, 0, 22), UDim2.fromOffset(6, 3), Color3.fromRGB(140, 220, 255))
+type MissionRow = { text: TextLabel, fill: Frame, claim: TextButton }
+local missionRows: { MissionRow } = {}
+for i = 1, 3 do
+	local y = 28 + (i - 1) * 40
+	local t = label(missions, "", UDim2.new(1, -96, 0, 20), UDim2.fromOffset(8, y), Color3.new(1, 1, 1))
+	t.TextXAlignment = Enum.TextXAlignment.Left
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.new(1, -100, 0, 8)
+	bg.Position = UDim2.fromOffset(8, y + 24)
+	bg.BackgroundColor3 = Color3.fromRGB(15, 8, 30)
+	corner(bg, 4)
+	bg.Parent = missions
+	local fill = Instance.new("Frame")
+	fill.Size = UDim2.fromScale(0, 1)
+	fill.BackgroundColor3 = Color3.fromRGB(90, 200, 255)
+	corner(fill, 4)
+	fill.Parent = bg
+	local claim = button(missions, "", Color3.fromRGB(40, 200, 90), UDim2.fromOffset(80, 32), UDim2.new(1, -88, 0, y + 2))
+	claim.Activated:Connect(function()
+		Action:FireServer("claimQuest", i)
+	end)
+	missionRows[i] = { text = t, fill = fill, claim = claim }
+end
 
 ----------------------------------------------------------------------
 -- Toasts
@@ -415,6 +451,27 @@ local function applyState(st: any)
 	end
 	if st.stormLeft and st.stormLeft > 0 then
 		boostLabel.Text = boostLabel.Text .. (if boostLabel.Text ~= "" then "   " else "") .. "☄️ METEOR STORM " .. st.stormLeft .. "s"
+	end
+
+	-- Missions
+	for i, row in missionRows do
+		local q = st.quests and st.quests[i]
+		if q then
+			row.text.Text = q.text
+			row.fill.Size = UDim2.fromScale(math.clamp(q.progress / q.target, 0, 1), 1)
+			if q.done then
+				row.claim.Text = "CLAIM"
+				row.claim.BackgroundTransparency = 0
+			else
+				row.claim.Text = if q.kind == "play"
+					then string.format("%d:%02d", (q.target - q.progress) // 60, (q.target - q.progress) % 60)
+					elseif q.kind == "tier" then "..."
+					else q.progress .. "/" .. q.target
+				row.claim.BackgroundTransparency = 0.6
+			end
+		else
+			row.text.Text = ""
+		end
 	end
 
 	-- Goal panel

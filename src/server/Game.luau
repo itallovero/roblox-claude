@@ -34,6 +34,8 @@ NotifyRemote.Name = "Notify"
 NotifyRemote.Parent = remotes
 remotes.Parent = ReplicatedStorage
 
+type Quest = { kind: string, target: number, progress: number, text: string, reward: number }
+
 type Session = {
 	player: Player,
 	profile: DataService.Profile,
@@ -53,6 +55,7 @@ type Session = {
 	connections: { RBXScriptConnection },
 	joinedAt: number,
 	giftsClaimed: number,
+	quests: { Quest },
 }
 
 local sessions: { [Player]: Session } = {}
@@ -124,6 +127,53 @@ end
 
 local function slotTier(s: Session, i: number): number?
 	return s.profile.slots[tostring(i)]
+end
+
+local questEvent: (Session, string, number) -> ()
+
+local function newQuest(s: Session): Quest
+	local roll = math.random(1, 5)
+	local diff = math.random(1, 3)
+	local q: Quest
+	if roll == 1 then
+		local n = ({ 10, 25, 50 })[diff]
+		q = { kind = "merge", target = n, progress = 0, text = "Merge " .. n .. " times", reward = 0 }
+	elseif roll == 2 then
+		local n = ({ 5, 12, 25 })[diff]
+		q = { kind = "buy", target = n, progress = 0, text = "Buy " .. n .. " meteors", reward = 0 }
+	elseif roll == 3 then
+		local t = math.min(Config.MAX_TIER, s.profile.bestTier + 1)
+		q = { kind = "tier", target = t, progress = 0, text = "Create a " .. Config.TIERS[t].name, reward = 0 }
+		diff = 3
+	elseif roll == 4 then
+		local n = ({ 1, 2, 3 })[diff]
+		q = { kind = "upgrade", target = n, progress = 0, text = "Buy " .. n .. " upgrade" .. (if n > 1 then "s" else ""), reward = 0 }
+	else
+		local m = ({ 2, 4, 6 })[diff]
+		q = { kind = "play", target = m * 60, progress = 0, text = "Play for " .. m .. " minutes", reward = 0 }
+	end
+	q.reward = diff
+	return q
+end
+
+local function fillQuests(s: Session)
+	while #s.quests < 3 do
+		table.insert(s.quests, newQuest(s))
+	end
+end
+
+questEvent = function(s: Session, kind: string, amount: number)
+	for _, q in s.quests do
+		if q.kind == kind and q.progress < q.target then
+			if kind == "tier" then
+				if amount >= q.target then
+					q.progress = q.target
+				end
+			else
+				q.progress = math.min(q.target, q.progress + amount)
+			end
+		end
+	end
 end
 
 local function updateTrophy(s: Session)
@@ -279,6 +329,8 @@ local function merge(s: Session, from: number, to: number): boolean
 	Visuals.burst(pos + Vector3.new(0, 2, 0), Config.TIERS[a + 1].color, a + 1 >= 8)
 	s.profile.totalMerges += 1
 	Stats.add("merges")
+	questEvent(s, "merge", 1)
+	questEvent(s, "tier", a + 1)
 	if s.profile.totalMerges == 1 then
 		logFunnel(s.player, 3, "First merge")
 	elseif s.profile.totalMerges == 25 then
@@ -381,6 +433,13 @@ local function pushState(s: Session)
 		streak = p.streak,
 		merges = p.totalMerges,
 		tutorialDone = p.tutorialDone,
+		quests = (function()
+			local list = {}
+			for _, q in s.quests do
+				table.insert(list, { text = q.text, progress = q.progress, target = q.target, done = q.progress >= q.target, kind = q.kind })
+			end
+			return list
+		end)(),
 		giftIndex = s.giftsClaimed + 1,
 		giftTotal = #Config.PLAYTIME_GIFTS,
 		giftWait = if Config.PLAYTIME_GIFTS[s.giftsClaimed + 1]
@@ -408,7 +467,21 @@ local function spend(s: Session, cost: number?, sku: string): boolean
 	return true
 end
 
-local Actions: { [string]: (Session) -> () } = {}
+local Actions: { [string]: (Session, any?) -> () } = {}
+
+function Actions.claimQuest(s: Session, arg: any)
+	local i = tonumber(arg)
+	local q = i and s.quests[i]
+	if not q or q.progress < q.target then
+		return
+	end
+	local reward = math.floor(math.max(150 * q.reward, incomePerSecond(s) * 40 * q.reward))
+	table.remove(s.quests, i :: number)
+	fillQuests(s)
+	addCash(s, reward)
+	logEconomy(s.player, true, reward, s.profile.cash, "Gameplay", "Quest")
+	notify(s.player, "Mission complete! +" .. Economy.format(reward) .. " cash", "reward")
+end
 
 function Actions.buy(s: Session)
 	if #emptySlots(s) == 0 then
@@ -417,12 +490,14 @@ function Actions.buy(s: Session)
 	end
 	if spend(s, Economy.buyMeteorCost(s.profile.quality), "BuyMeteor") then
 		spawnMeteor(s, s.profile.quality + 1)
+		questEvent(s, "buy", 1)
 	end
 end
 
 function Actions.upSpawn(s: Session)
 	if spend(s, Economy.spawnUpgradeCost(s.profile.spawnLevel), "SpawnSpeed") then
 		s.profile.spawnLevel += 1
+		questEvent(s, "upgrade", 1)
 	end
 end
 
@@ -434,6 +509,7 @@ function Actions.upQuality(s: Session)
 	end
 	if spend(s, cost, "MeteorQuality") then
 		s.profile.quality += 1
+		questEvent(s, "upgrade", 1)
 		-- Upgrade any meteors below the new spawn tier so the board isn't wasted.
 		for i = 1, slotCount(s) do
 			local t = slotTier(s, i)
@@ -447,6 +523,7 @@ end
 function Actions.buySlot(s: Session)
 	if spend(s, Economy.slotCost(s.profile.boughtSlots, Config.MAX_BOUGHT_SLOTS), "Slot") then
 		s.profile.boughtSlots += 1
+		questEvent(s, "upgrade", 1)
 		refreshPads(s)
 	end
 end
@@ -533,7 +610,7 @@ function Actions.claimDaily(s: Session)
 	notify(s.player, string.format("Day %d reward: +%s cash!", p.streak, Economy.format(reward)), "reward")
 end
 
-ActionRemote.OnServerEvent:Connect(function(player, action)
+ActionRemote.OnServerEvent:Connect(function(player, action, arg)
 	local s = sessions[player]
 	if not s or type(action) ~= "string" then
 		return
@@ -544,7 +621,7 @@ ActionRemote.OnServerEvent:Connect(function(player, action)
 	s.actionBudget -= 1
 	local fn = Actions[action]
 	if fn then
-		fn(s)
+		fn(s, arg)
 		pushState(s)
 	end
 end)
@@ -733,6 +810,7 @@ local function onPlayerAdded(player: Player)
 		connections = {},
 		joinedAt = os.clock(),
 		giftsClaimed = 0,
+		quests = {},
 	}
 	sessions[player] = s
 	profile.sessions += 1
@@ -745,6 +823,14 @@ local function onPlayerAdded(player: Player)
 		end
 	end
 	refreshPasses(s)
+
+	fillQuests(s)
+	-- New players start with 4 pebbles so the first merge happens within seconds
+	if profile.sessions == 1 and next(profile.slots) == nil then
+		for _ = 1, 4 do
+			spawnMeteor(s, 1)
+		end
+	end
 
 	-- Offline earnings
 	if profile.lastOnline > 0 then
@@ -838,6 +924,7 @@ task.spawn(function()
 	while true do
 		task.wait(Config.INCOME_TICK)
 		for _, s in sessions do
+			questEvent(s, "play", Config.INCOME_TICK)
 			local inc = incomePerSecond(s) * Config.INCOME_TICK
 			if inc > 0 then
 				addCash(s, inc)

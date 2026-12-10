@@ -4,7 +4,7 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-10T18:30:00Z",
+  "last_updated": "2026-12-10T21:35:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
@@ -34,5 +34,15 @@
   "sources_available": [
     "Analytics Query API (atrasado)",
     "telemetria do jogo: metrics/game_stats_snapshot.json"
-  ]
+  ],
+  "in_game_telemetry": {
+    "joins": 2,
+    "new_players": 0,
+    "peak_ccu": 2,
+    "peak_ccu_at": "2026-12-10T19:22:53Z",
+    "session_seconds_total": 1048,
+    "sessions_ended": 2,
+    "purchases": 0,
+    "note": "Atividade atribuída a testes do organizador; não contabilizada como aquisição"
+  }
 }

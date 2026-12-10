@@ -34,6 +34,9 @@
 | 19:09 | **v0.4.1**: desempenho (o vídeo mostrou FPS 7–12: luzes reduzidas, menos partículas, animação limitada a 120 studs), meteoros maiores, selo de nível limpo, texto de requisito corrigido | versão 10 |
 | 19:10–19:13 | 13 modelos CC0 do Kenney Space Kit enviados via Open Cloud Assets API (todos aprovados pela moderação) | `tools/model_assets.json` |
 | 19:14 | **v0.5**: níveis 1–10 com malhas Kenney (rochas, cristais, meteoros), cristais, antena, rover e astronauta nos terrenos; scripts de assets carregados são removidos por segurança | smoke test PASS |
+| 21:30 | Ciclo autônomo 2. Telemetria: 2 entradas, 0 jogadores novos, pico de 2 simultâneos (19:22Z), sem compras. Atividade só do organizador; **nenhum jogador orgânico ainda**. Analytics oficial ainda vazio | `metrics/game_stats_snapshot.json` |
+| 21:33 | Listagem otimizada para busca: título "Meteor Merge 🪐 Space Idle Simulator", descrição com palavras-chave do gênero e frases em PT/ES | PATCH place HTTP 200 |
+| 21:32 | **v0.6**: missões rotativas (3 ativas: fundir, comprar, criar nível, melhorar, jogar X min) com recompensa; 4 meteoros iniciais para jogadores novos (primeira fusão em segundos) | smoke test PASS |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).
