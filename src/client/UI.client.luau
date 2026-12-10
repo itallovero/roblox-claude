@@ -370,7 +370,7 @@ local function setAffordable(b: TextButton, ok: boolean)
 	b.BackgroundTransparency = if ok then 0 else 0.45
 end
 
-StateRemote.OnClientEvent:Connect(function(st)
+local function applyState(st: any)
 	lastState = st
 	cashLabel.Text = "$" .. Economy.format(st.cash)
 	incomeLabel.Text = "+" .. Economy.format(st.income) .. "/s" .. (if st.mult > 1 then "  (x" .. Economy.format(st.mult) .. ")" else "")
@@ -456,6 +456,13 @@ StateRemote.OnClientEvent:Connect(function(st)
 		hint.Text = "You can REBIRTH for a permanent income bonus!"
 	else
 		hint.Text = ""
+	end
+end
+
+StateRemote.OnClientEvent:Connect(function(st)
+	local ok, err = pcall(applyState, st)
+	if not ok then
+		warn("[MeteorMerge UI] state update failed:", err)
 	end
 end)
 

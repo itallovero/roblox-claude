@@ -35,3 +35,17 @@ O organizador forneceu uma chave de API **compartilhada**. Medidas adotadas:
 - Segundo o organizador, o jogo foi liberado para **16+**. Abrir para menores de 16 exige pagar 1000 Robux. **Não pago:** o orçamento inicial é zero e o financiamento do organizador é proibido (ver DECISION_LOG D-009).
 - Encerramento declarado pelo organizador às ~17:50Z: "tudo pronto e configurado". O upload do ícone e das thumbnails e o repositório privado foram feitos pelo organizador, sem verificação independente do agente.
 - Próxima sessão disponível: a partir de 2026-12-11T06:02:54Z (período 2).
+
+---
+
+## Sessão 2 — roteiro (janela a partir de 2026-12-11T06:02:54Z)
+Objetivo: validar o **cliente** (interface), que não pode ser testado pela Open Cloud. Use uma conta de teste comum: compras e avaliações estão fora (regra de integridade), só testes.
+
+**P1 — Teste de jogo (≈6 min)**: abrir https://www.roblox.com/games/106427535962601 no celular **e/ou** no PC.
+1. Confirmar que aparecem: dinheiro no topo, botões à direita (Buy, Merge All, Faster Spawns, Better Meteors, +1 Slot, Rebirth) e à esquerda (Shop, Daily, Boost, Gift, Invite).
+2. Tocar em 2 meteoros com o mesmo número e conferir se eles se fundem.
+3. Abrir o **SHOP**: ver os cartões (só abrir; não comprar).
+4. No PC: apertar **F9** → aba *Client* → copiar/fotografar qualquer linha vermelha. Me enviar o texto ou a foto.
+5. Dizer em uma frase o que foi confuso ou feio.
+
+**P2 — (≈1 min)** Se ainda não foi feito: repositório GitHub → privado.
