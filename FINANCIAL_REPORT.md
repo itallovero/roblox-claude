@@ -1,0 +1,8 @@
+# Financial Report — EXP-002
+
+| Data (UTC) | Receita bruta (R$) | Líquido criador (R$) | Pendente (R$) | Disponível (R$) | Dinheiro recebido (BRL) | Despesas | Fonte |
+|---|---|---|---|---|---|---|---|
+| 2026-12-10 06:45 | 0 | 0 | 0 | 0 | 0,00 | 0 | Jogo ainda não publicado |
+
+**Despesas:** R$ 0 e R$ 0 (BRL). Apenas ferramentas gratuitas e infraestrutura já disponibilizada.
+**Projeções não são contabilizadas como receita.**

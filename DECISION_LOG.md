@@ -1,0 +1,19 @@
+# Decision Log — EXP-002
+
+## D-001 · 2026-12-10 ~06:05Z · Gênero: simulador de fusão (merge) em tema espacial
+- **Evidência:** rankings de terceiros (RoStats, trendoday, endgametools, de 01 a 09/12/2026) mostram simuladores dominando "mais jogados" e "em alta" (p. ex. Steal An Egg, Pet Simulator 99!, Snipe For Animals). A documentação de descoberta do Roblox (2026) diz que o algoritmo "Recommended for You" testa jogos novos de forma contínua com novos usuários e pesa retenção, engajamento e monetização juntos.
+- **Restrições:** sem Studio, sem orçamento e sem assets externos. Tudo precisa ser gerado por código a partir de primitivas.
+- **Decisão:** *Meteor Merge*, um merge-idle em que o loop central (tocar dois iguais → maior) é entendido em menos de 10 s, funciona bem no celular (ClickDetector = toque) e tem progressão exponencial longa (35 níveis + renascimento).
+- **Alternativas descartadas:** obby (receita baixa por usuário e muito saturado), "steal a X" (alto risco de parecer clone de um título específico), RPG/shooter (escopo inviável em 7 dias sem assets).
+
+## D-002 · Idioma de jogo: inglês
+O público do Roblox é global. A tradução automática do Roblox cobre o pt-BR. A documentação do experimento fica em pt-BR.
+
+## D-003 · Monetização: 4 game passes + 5 developer products
+Ver `MONETIZATION.md`. Preços baixos e médios (19–199 R$), voltados a conveniência e aceleração, sem loot box e sem aleatoriedade paga.
+
+## D-004 · Economia
+Pela simulação (`tools/simulate.luau`), um jogador ideal chega ao nível 15 (primeiro renascimento) em cerca de 8 min e ao nível 20 em cerca de 30 min. Um humano deve levar de 2 a 3 vezes isso. Renascimento multiplicativo (×1,8 por renascimento), com o requisito subindo +1 nível a cada vez.
+
+## D-005 · Publicação via Open Cloud
+O Roblox Studio não está disponível. O `.rbxl` é gerado pelo Rojo e publicado pela Place Publishing API (`apis.roblox.com`). Host liberado no ambiente às ~06:40Z com aprovação do organizador. A chave de API fica no cofre do ambiente e nunca vai para o repositório.

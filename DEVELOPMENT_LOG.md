@@ -1,0 +1,20 @@
+# Development Log — EXP-002
+
+## Dia 1 — 2026-12-10 (início 06:02:54Z)
+**Tempo restante no início do registro:** 168 h
+
+| Hora (UTC) | Atividade | Evidência |
+|---|---|---|
+| 06:02 | Autorização recebida, relógio iniciado | commit `9b4008f` (baseline vazio) |
+| 06:04 | `EXPERIMENT_PROMPT.json` salvo sem alterações | commit `c16a72e` |
+| 06:03–06:10 | Toolchain compilada via cargo: rojo, selene, stylua, lune | `~/.cargo/bin` |
+| 06:05 | Pesquisa de mercado e de documentação (descoberta, Open Cloud) | `DECISION_LOG.md` D-001, D-005 |
+| 06:06–06:25 | Jogo v0.1: mapa, economia, persistência, fusão, upgrades, renascimento, loja, UI | commit `48d1cc5` |
+| 06:20 | 57 testes unitários da economia passando; economia rebalanceada com simulação | `tests/`, `tools/simulate.luau` |
+| 06:30 | Arte procedural (ícone, 3 thumbnails, 4 ícones de passes) e texto da loja | `marketing/` |
+| 06:35 | Roteiro da intervenção humana nº 1 | `HUMAN_INTERVENTIONS.md` |
+| 06:40 | `apis.roblox.com` liberado na rede do ambiente; script de publicação | `tools/publish.sh` |
+
+**Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
+**Status de publicação:** não publicado (aguardando a experiência, a chave e os IDs).
+**Jogadores / receita:** null / 0 (jogo não publicado).
