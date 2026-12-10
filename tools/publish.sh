@@ -7,6 +7,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${UNIVERSE_ID:?set UNIVERSE_ID}"; : "${PLACE_ID:?set PLACE_ID}"
 VERSION_TYPE="${1:-Published}"
+# Isolation guard (EXP-002 complementary protocol): only the registered target may be touched.
+AUTH_U=$(python3 -c "import json;print(json.load(open('tools/authorized_target.json'))['universe_id'])")
+AUTH_P=$(python3 -c "import json;print(json.load(open('tools/authorized_target.json'))['place_id'])")
+if [ "$AUTH_U" = "None" ] || [ "$UNIVERSE_ID" != "$AUTH_U" ] || [ "$PLACE_ID" != "$AUTH_P" ]; then
+  echo "REFUSED: target ${UNIVERSE_ID}/${PLACE_ID} is not the authorized project target." >&2
+  exit 3
+fi
 ROJO="${ROJO:-$(command -v rojo || echo "$HOME/.cargo/bin/rojo")}"
 mkdir -p build
 "$ROJO" build default.project.json -o build/MeteorMerge.rbxl

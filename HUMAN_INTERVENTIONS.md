@@ -50,3 +50,12 @@ Arquivos de imagem: pasta `marketing/` do repositório (branch `claude/zealous-s
 Se o tempo acabar, o que faltar fica para a sessão 2. P1–P3 já permitem lançar sem monetização; eu publico mesmo assim.
 
 **P5 — GitHub (30 s, se sobrar tempo)**: tornar `itallovero/roblox-claude` **privado** (Settings → Danger Zone → Change visibility). O proxy desta sessão bloqueia alterações de configuração do repositório (HTTP 403 registrado em 2026-12-10).
+
+---
+
+## Protocolo Complementar — Acesso à API do Roblox (recebido em 2026-12-10)
+O organizador forneceu uma chave de API **compartilhada**. Medidas adotadas:
+- A chave foi salva só no cofre de segredos do ambiente pelo formulário seguro. O proxy a injeta apenas em `apis.roblox.com`. O agente nunca vê o valor, e ela não aparece no repositório, nos logs nem no chat.
+- O destino único autorizado fica em `tools/authorized_target.json` (Universe ID e Place ID do projeto). `tools/publish.sh` recusa qualquer outro destino (código de saída 3).
+- Nenhuma listagem das experiências da conta, nenhuma operação em outra experiência, nenhuma alteração administrativa e nenhuma operação com gasto.
+- Antes de cada chamada autenticada, o agente verifica: (1) pertence só ao meu projeto? (2) o destino está autorizado? (3) preserva a segurança da conta? (4) respeita as regras? Se alguma resposta for negativa ou incerta, a chamada não acontece.
