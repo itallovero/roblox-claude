@@ -1,5 +1,6 @@
 {
   "_comment": "Único destino autorizado para operações Open Cloud (Protocolo Complementar EXP-002). Preenchido com os IDs fornecidos pelo organizador.",
-  "universe_id": null,
-  "place_id": null
+  "universe_id": "10783878401",
+  "place_id": "106427535962601",
+  "created_at": "2026-12-10T (via POST /universes/v1/universes/create, template 95206881)"
 }

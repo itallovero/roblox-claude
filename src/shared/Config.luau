@@ -68,18 +68,18 @@ Config.REBIRTH_BONUS = 1.8 -- income x1.8 per rebirth (multiplicative)
 
 -- Monetization (IDs set after creation on Creator Dashboard; 0 = disabled)
 Config.GamePasses = {
-	DoubleCash = { id = 0, name = "2x Cash", price = 149, desc = "Double all meteor income forever." },
-	AutoMerge = { id = 0, name = "Auto Merge", price = 199, desc = "Meteors merge automatically." },
-	ExtraSlots = { id = 0, name = "+6 Slots", price = 99, desc = "Six extra slots on your board." },
-	VIP = { id = 0, name = "VIP", price = 79, desc = "+25% income, faster spawns and a VIP tag." },
+	DoubleCash = { id = 2118372971, name = "2x Cash", price = 149, desc = "Double all meteor income forever." },
+	AutoMerge = { id = 2116465120, name = "Auto Merge", price = 199, desc = "Meteors merge automatically." },
+	ExtraSlots = { id = 2117701000, name = "+6 Slots", price = 99, desc = "Six extra slots on your board." },
+	VIP = { id = 2118331100, name = "VIP", price = 79, desc = "+25% income, faster spawns and a VIP tag." },
 }
 
 Config.Products = {
-	CashSmall = { id = 0, name = "Cash Pouch", price = 19, kind = "cash", minutes = 10 },
-	CashLarge = { id = 0, name = "Cash Vault", price = 99, kind = "cash", minutes = 90 },
-	MeteorShower = { id = 0, name = "Meteor Shower", price = 29, kind = "shower", count = 6 },
-	Boost = { id = 0, name = "3x Boost (15 min)", price = 39, kind = "boost", seconds = 15 * 60, mult = 3 },
-	SkipRebirth = { id = 0, name = "Lucky Meteor", price = 49, kind = "lucky" },
+	CashSmall = { id = 3742572759, name = "Cash Pouch", price = 19, kind = "cash", minutes = 10 },
+	CashLarge = { id = 3742572761, name = "Cash Vault", price = 99, kind = "cash", minutes = 90 },
+	MeteorShower = { id = 3742572747, name = "Meteor Shower", price = 29, kind = "shower", count = 6 },
+	Boost = { id = 3742572698, name = "3x Boost (15 min)", price = 39, kind = "boost", seconds = 15 * 60, mult = 3 },
+	SkipRebirth = { id = 3742572755, name = "Lucky Meteor", price = 49, kind = "lucky" },
 }
 
 return Config
