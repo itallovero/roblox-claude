@@ -1,0 +1,5 @@
+std = "luau"
+
+[rules]
+undefined_variable = "allow"
+incorrect_standard_library_use = "allow"
