@@ -24,6 +24,7 @@ if ok then
 	end)
 	check("meteor visuals all tiers", vok, err)
 	local plot = Game.World.claim({ DisplayName = "Tester" } :: any)
+	check("kenney meshes loaded", require(game.ServerScriptService.Server.ModelLibrary).has("meteor_detailed"))
 	check("plot claim", plot ~= nil and #plot.slotPositions == 30, plot and #plot.slotPositions)
 	local bok, berr = pcall(function()
 		for t = 1, 35 do

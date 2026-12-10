@@ -55,3 +55,9 @@ Objetivo: validar o **cliente** (interface), que não pode ser testado pela Open
 ## Feedback não solicitado do organizador — 2026-12-10 ~18:55Z
 Registrado por transparência; dentro do período 1, que o organizador já tinha declarado encerrado. Conteúdo (paráfrase fiel): "a ideia é boa, mas a modelagem está feia, o progresso está confuso; qual a finalidade de ter novos planetas, o que a pessoa ganha em relação aos outros jogadores?"
 Tipo: avaliação de qualidade (crítica de produto), sem solução prescrita. As soluções abaixo foram decididas pelo agente (DECISION_LOG D-010).
+
+## Novas contribuições do organizador — 2026-12-10 ~19:05Z (fora de sessão formal; registradas por transparência)
+1. Dica: "pesquise modelos 3D na internet que façam sentido e use-os". O agente escolheu o Kenney Space Kit (CC0); o download direto no site exige navegador, então foi usado um espelho npm verificado.
+2. Vídeo de gameplay (100 s) gravado pelo organizador. Revelou FPS baixo, poluição visual e um bug de texto. Os passes aparecem como "OWNED" porque o dono da experiência os possui automaticamente; não há compras reais nem métricas contaminadas.
+3. Aprovação de liberação de rede para `kenney.nl` (prompt do ambiente).
+O organizador declarou: "última ajuda que dou hoje".

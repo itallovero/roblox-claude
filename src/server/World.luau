@@ -6,6 +6,7 @@ local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+local ModelLibrary = require(script.Parent.ModelLibrary)
 
 local World = {}
 
@@ -180,9 +181,32 @@ local function buildPlot(index: number, parent: Instance): Plot
 	})
 	base.Parent = model
 
-	-- Corner crystals
+	-- Corner decorations: Kenney CC0 crystal clusters when available, procedural spikes otherwise
 	local crng = Random.new(index * 31)
-	for _, corner in { Vector3.new(1, 0, 1), Vector3.new(-1, 0, 1), Vector3.new(1, 0, -1), Vector3.new(-1, 0, -1) } do
+	local plotColor = Color3.fromHSV((index - 1) / World.PLOT_COUNT, 0.55, 1)
+	local function deco(name: string, size: number, cf: CFrame, color: Color3, material: Enum.Material): boolean
+		local parts = ModelLibrary.parts(name, size, cf, color, material)
+		if not parts then
+			return false
+		end
+		for _, p in parts do
+			p.Parent = model
+		end
+		return true
+	end
+	local usedMeshes = false
+	for ci, corner in { Vector3.new(1, 0, 1), Vector3.new(-1, 0, 1), Vector3.new(1, 0, -1), Vector3.new(-1, 0, -1) } do
+		local cf = origin * CFrame.new(corner.X * (w / 2 - 2.5), 2.5, corner.Z * (d / 2 - 2.5)) * CFrame.Angles(0, ci * 1.3, 0)
+		if deco(if ci % 2 == 0 then "rock_crystalsLargeA" else "rock_crystalsLargeB", 7, cf, plotColor, Enum.Material.Glass) then
+			usedMeshes = true
+		end
+	end
+	if usedMeshes then
+		deco("satelliteDish_large", 11, origin * CFrame.new(-w / 2 - 6, 5, -d / 2 + 6) * CFrame.Angles(0, math.rad(200), 0), Color3.fromRGB(200, 200, 215), Enum.Material.Metal)
+		deco("rover", 6, origin * CFrame.new(w / 2 + 5, 2.5, d / 2 - 4) * CFrame.Angles(0, math.rad(-120), 0), Color3.fromRGB(230, 230, 240), Enum.Material.SmoothPlastic)
+		deco("astronautA", 4, origin * CFrame.new(w / 2 + 6, 2.5, d / 2 + 2) * CFrame.Angles(0, math.rad(-150), 0), Color3.fromRGB(245, 245, 255), Enum.Material.SmoothPlastic)
+	end
+	for _, corner in if usedMeshes then {} else { Vector3.new(1, 0, 1), Vector3.new(-1, 0, 1), Vector3.new(1, 0, -1), Vector3.new(-1, 0, -1) } do
 		for k = 1, 3 do
 			local h = crng:NextNumber(4, 9)
 			local crystal = part({

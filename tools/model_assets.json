@@ -1,0 +1,54 @@
+{
+  "meteor_detailed": {
+    "assetId": "79569957861376",
+    "moderation": "Approved"
+  },
+  "meteor": {
+    "assetId": "112371367073529",
+    "moderation": "Approved"
+  },
+  "meteor_half": {
+    "assetId": "118356575771351",
+    "moderation": "Approved"
+  },
+  "rock": {
+    "assetId": "96792344092496",
+    "moderation": "Approved"
+  },
+  "rock_largeA": {
+    "assetId": "71038222867140",
+    "moderation": "Approved"
+  },
+  "rock_largeB": {
+    "assetId": "138892703407425",
+    "moderation": "Approved"
+  },
+  "rocks_smallA": {
+    "assetId": "81239476156227",
+    "moderation": "Approved"
+  },
+  "rock_crystals": {
+    "assetId": "107557831457290",
+    "moderation": "Approved"
+  },
+  "rock_crystalsLargeA": {
+    "assetId": "112063836730569",
+    "moderation": "Approved"
+  },
+  "rock_crystalsLargeB": {
+    "assetId": "82425931214181",
+    "moderation": "Approved"
+  },
+  "satelliteDish_large": {
+    "assetId": "113799902184178",
+    "moderation": "Approved"
+  },
+  "rover": {
+    "assetId": "97680178205078",
+    "moderation": "Approved"
+  },
+  "astronautA": {
+    "assetId": "109845477919455",
+    "moderation": "Approved"
+  }
+}

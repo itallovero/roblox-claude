@@ -14,6 +14,7 @@ local DataService = require(script.Parent.DataService)
 local World = require(script.Parent.World)
 local Visuals = require(script.Parent.MeteorVisuals)
 
+require(script.Parent.ModelLibrary).preload()
 World.build()
 local Leaderboard = require(script.Parent.Leaderboard)
 Leaderboard.start()

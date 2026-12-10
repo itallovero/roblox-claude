@@ -7,7 +7,7 @@ local CollectionService = game:GetService("CollectionService")
 
 local Shared = game:GetService("ReplicatedStorage").Shared
 local Config = require(Shared.Config)
-local Economy = require(Shared.Economy)
+local ModelLibrary = require(script.Parent.ModelLibrary)
 
 local MeteorVisuals = {}
 
@@ -60,7 +60,41 @@ local function lighter(c: Color3, f: number): Color3
 	return c:Lerp(Color3.new(1, 1, 1), f)
 end
 
-local function craters(model: Model, core: Part, color: Color3, count: number, rng: Random)
+-- Kenney CC0 mesh for low tiers (rocks, crystals, meteors). Returns the core part or nil.
+local MESH_BY_TIER: { [number]: { name: string, material: Enum.Material } } = {
+	[1] = { name = "rocks_smallA", material = Enum.Material.Pebble },
+	[2] = { name = "rock", material = Enum.Material.Rock },
+	[3] = { name = "rock_largeA", material = Enum.Material.Rock },
+	[4] = { name = "rock_crystals", material = Enum.Material.Ice },
+	[5] = { name = "rock_crystalsLargeA", material = Enum.Material.Glacier },
+	[6] = { name = "meteor", material = Enum.Material.CrackedLava },
+	[7] = { name = "meteor_detailed", material = Enum.Material.CrackedLava },
+	[8] = { name = "rock_largeB", material = Enum.Material.Foil },
+	[9] = { name = "meteor_half", material = Enum.Material.DiamondPlate },
+	[10] = { name = "meteor_detailed", material = Enum.Material.Foil },
+}
+
+local function meshCore(model: Model, tier: number, s: number, cf: CFrame, color: Color3): BasePart?
+	local spec = MESH_BY_TIER[tier]
+	if not spec then
+		return nil
+	end
+	local parts = ModelLibrary.parts(spec.name, s * 1.15, cf, color, spec.material)
+	if not parts or #parts == 0 then
+		return nil
+	end
+	for i, p in parts do
+		p.Name = if i == 1 then "Core" else "Detail"
+		p.CanQuery = true
+		if spec.material == Enum.Material.Foil then
+			p.Reflectance = 0.2
+		end
+		p.Parent = model
+	end
+	return parts[1]
+end
+
+local function craters(model: Model, core: BasePart, color: Color3, count: number, rng: Random)
 	local r = core.Size.X / 2
 	for i = 1, count do
 		local dir = rng:NextUnitVector()
@@ -106,9 +140,26 @@ function MeteorVisuals.build(tier: number, cf: CFrame, scale: number?): Model
 	local model = Instance.new("Model")
 	model.Name = "Meteor_T" .. tier
 	model:SetAttribute("Tier", tier)
-	local core: Part
+	local core: BasePart
+	local mesh = meshCore(model, tier, s, cf, color)
 
-	if tier <= 3 then -- rocks
+	if mesh then
+		core = mesh
+		if tier == 5 then
+			particles(core, lighter(color, 0.4), s * 0.15, 6, 2)
+		elseif tier == 7 then
+			local fire = Instance.new("Fire")
+			fire.Size = s * 1.4
+			fire.Heat = 6
+			fire.Color = color
+			fire.SecondaryColor = Color3.fromRGB(255, 220, 80)
+			fire.Parent = core
+		elseif tier == 10 then
+			local sp = Instance.new("Sparkles")
+			sp.SparkleColor = color
+			sp.Parent = core
+		end
+	elseif tier <= 3 then -- rocks
 		core = ball(model, "Core", s, cf, color, if tier == 1 then Enum.Material.Pebble else Enum.Material.Rock)
 		craters(model, core, color, 4 + tier, rng)
 	elseif tier <= 5 then -- ice

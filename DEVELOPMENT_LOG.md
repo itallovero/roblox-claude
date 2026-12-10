@@ -30,6 +30,10 @@
 | 18:28 | **v0.3 publicada**: telemetria agregada anônima (entradas, novos jogadores, fusões, renascimentos, compras, Robux brutos registrados no jogo, tempo de sessão, pico global de jogadores simultâneos via MemoryStore) + leitor `tools/game_stats.py` | smoke test PASS |
 | ~18:55 | Feedback não solicitado do organizador (visual feio, progresso confuso, propósito dos planetas) | `HUMAN_INTERVENTIONS.md` |
 | 18:59 | **v0.4 publicada**: visual reformulado (9 famílias procedurais, animação local, terrenos com cristais), Códice (+5%/nível descoberto), troféu e título de status, painel de próxima descoberta, Meteor Storm global | smoke test PASS (inclui build de 35 troféus) |
+| ~19:05 | Organizador sugeriu usar modelos 3D da internet e enviou um vídeo de gameplay | `HUMAN_INTERVENTIONS.md` |
+| 19:09 | **v0.4.1**: desempenho (o vídeo mostrou FPS 7–12: luzes reduzidas, menos partículas, animação limitada a 120 studs), meteoros maiores, selo de nível limpo, texto de requisito corrigido | versão 10 |
+| 19:10–19:13 | 13 modelos CC0 do Kenney Space Kit enviados via Open Cloud Assets API (todos aprovados pela moderação) | `tools/model_assets.json` |
+| 19:14 | **v0.5**: níveis 1–10 com malhas Kenney (rochas, cristais, meteoros), cristais, antena, rover e astronauta nos terrenos; scripts de assets carregados são removidos por segurança | smoke test PASS |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).
