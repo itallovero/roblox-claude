@@ -23,6 +23,8 @@
 | 16:25 | Teste em servidor Roblox real (Luau Execution API): 17/17 PASS | `tools/cloud_test.sh` |
 | 16:26 | Publicada versão com monetização ativa | `{"versionNumber":4}` |
 
+| 17:24:49 | **Experiência pública** (intervenção humana 1); público 16+ | GET universe: `visibility=PUBLIC` |
+
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
-**Status de publicação:** publicado, mas com visibilidade PRIVATE. Tornar público depende do questionário de maturidade (P1 da intervenção 1).
+**Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).
 **Jogadores / receita:** null / 0 (jogo não publicado).

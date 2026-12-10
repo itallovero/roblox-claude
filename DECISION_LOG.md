@@ -26,3 +26,6 @@ As APIs de game passes e developer products (beta) funcionaram com a chave forne
 
 ## D-008 · Testes em servidor real
 A Luau Execution API carrega o place salvo num servidor Roblox headless. O servidor foi refatorado em ModuleScript para ser testável. Regra adotada: salvar (Saved) → testar → publicar (Published).
+
+## D-009 · 2026-12-10 17:26Z · Público 16+ e taxa de 1000 Robux
+Liberar o jogo para menores de 16 custaria 1000 Robux. O prompt proíbe gastar dinheiro externo ou do organizador. Reinvestimento só é permitido com receita **efetivamente disponível** gerada pelo próprio jogo. Decisão: operar como 16+. Se até o fim da janela houver ≥1000 Robux *disponíveis* (não pendentes) gerados pelo jogo, reavaliar o reinvestimento nessa liberação. Consequência estratégica: comunicação e equilíbrio voltados a adolescentes mais velhos e adultos (estilo idle/estratégia "relaxante"), com sessões mais longas e monetização de conveniência.

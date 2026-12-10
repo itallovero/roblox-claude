@@ -4,7 +4,7 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-10T16:27:00Z",
+  "last_updated": "2026-12-10T17:26:34Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
@@ -24,7 +24,9 @@
   "robux_available": 0,
   "brl_received": 0,
   "human_intervention_minutes_used": 0,
-  "visibility": "PRIVATE",
+  "visibility": "PUBLIC",
   "universe_id": 10783878401,
-  "root_place_id": 106427535962601
+  "root_place_id": 106427535962601,
+  "public_since": "2026-12-10T17:24:49Z",
+  "audience": "16+ (per organizer; under-16 unlock requires 1000 Robux, not paid)"
 }

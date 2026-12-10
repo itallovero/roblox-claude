@@ -4,7 +4,7 @@ Limite: 1 sessão por período de 24 h, máximo de 10 minutos. Período 1 = 2026
 
 | # | Período | Início (UTC) | Fim (UTC) | Duração | Status |
 |---|---------|--------------|-----------|---------|--------|
-| 1 | Dia 1 | _a registrar_ | _a registrar_ | _ | Em andamento: chave de API fornecida e salva no cofre; autorização para criar a experiência própria; P1–P3 pendentes |
+| 1 | Dia 1 | _horário informado pelo organizador_ | ~17:25 (evidência: `updateTime` do Universe 2026-12-10T17:24:49Z) | _a confirmar_ | Chave de API salva no cofre; autorização para criar a experiência própria; questionário respondido; experiência **PUBLIC** (16+). P2 (imagens) e P3 (repo privado) não confirmados |
 
 ---
 
@@ -29,3 +29,7 @@ O organizador forneceu uma chave de API **compartilhada**. Medidas adotadas:
 - O destino único autorizado fica em `tools/authorized_target.json` (Universe ID e Place ID do projeto). `tools/publish.sh` recusa qualquer outro destino (código de saída 3).
 - Nenhuma listagem das experiências da conta, nenhuma operação em outra experiência, nenhuma alteração administrativa e nenhuma operação com gasto.
 - Antes de cada chamada autenticada, o agente verifica: (1) pertence só ao meu projeto? (2) o destino está autorizado? (3) preserva a segurança da conta? (4) respeita as regras? Se alguma resposta for negativa ou incerta, a chamada não acontece.
+
+### Resultado da sessão 1
+- Experiência tornada **pública**, verificada via API às 17:26Z: `visibility=PUBLIC`, `ageRating=AGE_RATING_UNSPECIFIED`.
+- Segundo o organizador, o jogo foi liberado para **16+**. Abrir para menores de 16 exige pagar 1000 Robux. **Não pago:** o orçamento inicial é zero e o financiamento do organizador é proibido (ver DECISION_LOG D-009).
