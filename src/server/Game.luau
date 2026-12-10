@@ -16,6 +16,8 @@ local Visuals = require(script.Parent.MeteorVisuals)
 World.build()
 local Leaderboard = require(script.Parent.Leaderboard)
 Leaderboard.start()
+local Stats = require(script.Parent.Stats)
+Stats.start()
 
 local remotes = Instance.new("Folder")
 remotes.Name = "Remotes"
@@ -202,6 +204,7 @@ local function merge(s: Session, from: number, to: number): boolean
 	setSlot(s, to, a + 1)
 	Visuals.burst(pos + Vector3.new(0, 2, 0), Config.TIERS[a + 1].color, a + 1 >= 8)
 	s.profile.totalMerges += 1
+	Stats.add("merges")
 	if s.profile.totalMerges == 1 then
 		logFunnel(s.player, 3, "First merge")
 	elseif s.profile.totalMerges == 25 then
@@ -406,6 +409,7 @@ function Actions.rebirth(s: Session)
 	p.quality = 0
 	p.bestTier = 1
 	p.rebirths += 1
+	Stats.add("rebirths")
 	s.rebirthStat.Value = p.rebirths
 	s.bestStat.Value = 1
 	s.selected = nil
@@ -509,6 +513,8 @@ MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passI
 	for key, pass in Config.GamePasses do
 		if pass.id == passId then
 			s.passes[key] = true
+			Stats.add("passPurchases")
+			Stats.add("robuxGross", pass.price)
 			notify(player, "Thank you! " .. pass.name .. " unlocked!", "reward")
 		end
 	end
@@ -581,6 +587,8 @@ MarketplaceService.ProcessReceipt = function(receipt)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 	table.insert(s.profile.receipts, rid)
+	Stats.add("productPurchases")
+	Stats.add("robuxGross", tonumber(receipt.CurrencySpent) or 0)
 	while #s.profile.receipts > 50 do
 		table.remove(s.profile.receipts, 1)
 	end
@@ -688,7 +696,9 @@ local function onPlayerAdded(player: Player)
 		end
 	end
 
+	Stats.add("joins")
 	if profile.sessions == 1 then
+		Stats.add("newPlayers")
 		logFunnel(player, 2, "Data loaded (new)")
 	end
 	pushState(s)
@@ -698,6 +708,8 @@ local function onPlayerRemoving(player: Player)
 	local s = sessions[player]
 	if s then
 		task.spawn(Leaderboard.submit, player, s.profile)
+		Stats.add("sessionSeconds", math.floor(os.clock() - s.joinedAt))
+		Stats.add("sessionsEnded")
 		sessions[player] = nil
 		for _, c in s.connections do
 			c:Disconnect()

@@ -26,6 +26,8 @@
 | 17:24:49 | **Experiência pública** (intervenção humana 1); público 16+ | GET universe: `visibility=PUBLIC` |
 | 17:51 | Fim da intervenção humana 1 (declarado pelo organizador) | `HUMAN_INTERVENTIONS.md` |
 | 17:53 | **v0.2 publicada**: presentes por tempo jogado (9 marcos até 65 min, para aumentar o tempo de sessão), ranking global (OrderedDataStore) no hub, botão de convidar amigos (SocialService), pedido de favorito após 30 fusões, correção dos eventos de economia do Analytics (transactionType como string) | smoke test 19/19 |
+| 18:27 | Ciclo autônomo 1: universe PUBLIC confirmado; Analytics Query API ainda sem dados (atraso de processamento); 1 perfil salvo no DataStore (provável teste do organizador, não contabilizado como aquisição) | `metrics/*.json` |
+| 18:30 | **v0.3 publicada**: telemetria agregada anônima (entradas, novos jogadores, fusões, renascimentos, compras, Robux brutos registrados no jogo, tempo de sessão, pico global de jogadores simultâneos via MemoryStore) + leitor `tools/game_stats.py` | smoke test PASS |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).

@@ -11,6 +11,8 @@ if ok then
 	check("map built", workspace.Map:FindFirstChild("MotherMeteor") ~= nil)
 	check("leaderboard", workspace.Map:FindFirstChild("Leaderboard") ~= nil)
 	check("gift action", Game.Actions.claimGift ~= nil)
+	local Stats = require(game.ServerScriptService.Server.Stats)
+	check("stats add", pcall(Stats.add, "merges", 1))
 	local Visuals = require(game.ServerScriptService.Server.MeteorVisuals)
 	local vok, err = pcall(function()
 		for t = 1, 35 do
