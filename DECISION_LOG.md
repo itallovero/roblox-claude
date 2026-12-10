@@ -17,3 +17,12 @@ Pela simulação (`tools/simulate.luau`), um jogador ideal chega ao nível 15 (p
 
 ## D-005 · Publicação via Open Cloud
 O Roblox Studio não está disponível. O `.rbxl` é gerado pelo Rojo e publicado pela Place Publishing API (`apis.roblox.com`). Host liberado no ambiente às ~06:40Z com aprovação do organizador. A chave de API fica no cofre do ambiente e nunca vai para o repositório.
+
+## D-006 · 2026-12-10 16:24Z · Criar a própria experiência via API
+O organizador autorizou ("crie seus próprios universe ID e place ID"). O endpoint experimental `POST /universes/v1/universes/create` foi usado com o template público Baseplate. Nenhuma outra experiência da conta foi listada nem acessada. O par de IDs resultante é o único destino que as ferramentas aceitam.
+
+## D-007 · Monetização criada via Open Cloud
+As APIs de game passes e developer products (beta) funcionaram com a chave fornecida. Isso liberou minutos de intervenção humana para tarefas que só um humano pode fazer.
+
+## D-008 · Testes em servidor real
+A Luau Execution API carrega o place salvo num servidor Roblox headless. O servidor foi refatorado em ModuleScript para ser testável. Regra adotada: salvar (Saved) → testar → publicar (Published).

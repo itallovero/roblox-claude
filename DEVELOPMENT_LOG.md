@@ -15,6 +15,14 @@
 | 06:35 | Roteiro da intervenção humana nº 1 | `HUMAN_INTERVENTIONS.md` |
 | 06:40 | `apis.roblox.com` liberado na rede do ambiente; script de publicação | `tools/publish.sh` |
 
+| ~16:20 | Chave de API compartilhada recebida pelo formulário seguro; Protocolo Complementar registrado; trava de destino criada | `tools/authorized_target.json` |
+| 16:24:07 | **Experiência criada via Open Cloud** (`POST /universes/v1/universes/create`, template 95206881): Universe 10783878401, Place 106427535962601 | resposta HTTP 200 |
+| 16:24:13 | **Primeira publicação** (versão 2) | `{"versionNumber":2}` |
+| 16:24 | Nome, descrição, 8 jogadores, console on, voz off | PATCH places/universes HTTP 200 |
+| 16:24–16:25 | 4 passes e 5 produtos criados via Open Cloud | IDs em `src/shared/Config.luau` |
+| 16:25 | Teste em servidor Roblox real (Luau Execution API): 17/17 PASS | `tools/cloud_test.sh` |
+| 16:26 | Publicada versão com monetização ativa | `{"versionNumber":4}` |
+
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
-**Status de publicação:** não publicado (aguardando a experiência, a chave e os IDs).
+**Status de publicação:** publicado, mas com visibilidade PRIVATE. Tornar público depende do questionário de maturidade (P1 da intervenção 1).
 **Jogadores / receita:** null / 0 (jogo não publicado).

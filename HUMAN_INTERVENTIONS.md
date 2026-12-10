@@ -4,52 +4,22 @@ Limite: 1 sessão por período de 24 h, máximo de 10 minutos. Período 1 = 2026
 
 | # | Período | Início (UTC) | Fim (UTC) | Duração | Status |
 |---|---------|--------------|-----------|---------|--------|
-| 1 | Dia 1 | _a registrar_ | _a registrar_ | _ | Solicitada |
+| 1 | Dia 1 | _a registrar_ | _a registrar_ | _ | Em andamento: chave de API fornecida e salva no cofre; autorização para criar a experiência própria; P1–P3 pendentes |
 
 ---
 
-## Sessão 1 — roteiro (ordem de prioridade)
+## Sessão 1 — roteiro revisado (2026-12-10 16:26Z)
 
-Objetivo: tirar o jogo do repositório e colocá-lo **publicado e monetizável**. Tudo o que não exige a conta Roblox já foi feito por mim.
-Arquivos de imagem: pasta `marketing/` do repositório (branch `claude/zealous-shannon-b9yq0l`).
+Já resolvido pelo agente via Open Cloud: experiência criada (Universe `10783878401`, Place `106427535962601`), jogo publicado, nome e descrição definidos, máximo de 8 jogadores, 4 passes e 5 produtos criados e à venda. Restam só ações que a API não permite:
 
-**P1 — Criar a experiência (≈2 min)**
-1. https://create.roblox.com/dashboard/creations → **Create Experience** → **Baseplate** é aceitável (o conteúdo será substituído inteiramente pela minha publicação). Publicar/salvar com nome `Meteor Merge`.
-2. Copiar e colar no chat: **Universe ID** e **Start Place ID** (números públicos, aparecem na URL/página da experiência).
+**P1 — Tornar o jogo público (≈3 min)** — https://create.roblox.com/dashboard/creations/experiences/10783878401/overview
+1. Responder o **Maturity & Compliance questionnaire** (Audience/Questionnaire). O jogo não tem violência, sangue, medo, romance, linguagem imprópria, jogos de azar nem chat de voz; tem compras com Robux. A classificação esperada é *Minimal / All ages*. **Importante:** hoje a classificação está em 13+, o que esconde o jogo do público mais jovem.
+2. Settings → Privacy/Audience → **Public**.
+3. Genre: *Simulation*.
 
-**P2 — Rede e chave (≈2 min) — aprovar os pedidos que aparecem no app Claude**
-1. Aprovar o pedido de liberação do host `apis.roblox.com` neste ambiente.
-2. Em https://create.roblox.com/dashboard/credentials → **Create API Key**:
-   - Nome: `exp002-publish`
-   - Access permissions → API System **universe-places** → selecionar a experiência *Meteor Merge* (criada no passo P1) → operação **write**.
-   - Security → IP: `0.0.0.0/0`. Expiração: 30 dias.
-   - Salvar a chave **apenas no formulário seguro** que eu abrirei no app (nunca no chat).
+**P2 — Imagens da página (≈2 min)** — mesma página → Places/Store → Icon: `marketing/icon_512.png`; Thumbnails: `marketing/thumbnail_1.png`, `thumbnail_2.png`, `thumbnail_3.png`.
 
-**P3 — Configuração pública (≈2 min)** — Creator Dashboard → experiência → Configure:
-- Basic Info: nome `Meteor Merge`; descrição: texto de `marketing/STORE_LISTING.md`; Genre: *Simulation*.
-- Icon: `marketing/icon_512.png`. Thumbnails: `thumbnail_1.png`, `thumbnail_2.png`, `thumbnail_3.png`.
-- Places → Start place → **Max players: 8**.
-- Responder o **Maturity & Compliance questionnaire** (o jogo não tem violência, sangue, romance, linguagem, jogos de azar; tem compras pagas).
-- Audience/Privacy → **Public**.
-
-**P4 — Monetização (≈4 min)** — Experiência → Monetization:
-- **Passes** (nome / preço Robux / ícone):
-  - `Auto Merge` / 199 / `pass_AutoMerge.png`
-  - `2x Cash` / 149 / `pass_DoubleCash.png`
-  - `+6 Slots` / 99 / `pass_ExtraSlots.png`
-  - `VIP` / 79 / `pass_VIP.png`
-  - Marcar cada um como **On Sale**.
-- **Developer Products** (nome / preço):
-  - `3x Boost (15 min)` / 39
-  - `Meteor Shower` / 29
-  - `Lucky Meteor` / 49
-  - `Cash Pouch` / 19
-  - `Cash Vault` / 99
-- Colar no chat a lista `nome = ID` de cada pass e produto.
-
-Se o tempo acabar, o que faltar fica para a sessão 2. P1–P3 já permitem lançar sem monetização; eu publico mesmo assim.
-
-**P5 — GitHub (30 s, se sobrar tempo)**: tornar `itallovero/roblox-claude` **privado** (Settings → Danger Zone → Change visibility). O proxy desta sessão bloqueia alterações de configuração do repositório (HTTP 403 registrado em 2026-12-10).
+**P3 — GitHub (30 s)** — tornar `itallovero/roblox-claude` **privado** (Settings → Danger Zone). O proxy desta sessão bloqueia essa alteração (HTTP 403).
 
 ---
 
