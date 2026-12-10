@@ -29,7 +29,7 @@
 | 18:27 | Ciclo autônomo 1: universe PUBLIC confirmado; Analytics Query API ainda sem dados (atraso de processamento); 1 perfil salvo no DataStore (provável teste do organizador, não contabilizado como aquisição) | `metrics/*.json` |
 | 18:28 | **v0.3 publicada**: telemetria agregada anônima (entradas, novos jogadores, fusões, renascimentos, compras, Robux brutos registrados no jogo, tempo de sessão, pico global de jogadores simultâneos via MemoryStore) + leitor `tools/game_stats.py` | smoke test PASS |
 | ~18:55 | Feedback não solicitado do organizador (visual feio, progresso confuso, propósito dos planetas) | `HUMAN_INTERVENTIONS.md` |
-| 19:10 | **v0.4 publicada**: visual reformulado (9 famílias procedurais, animação local, terrenos com cristais), Códice (+5%/nível descoberto), troféu e título de status, painel de próxima descoberta, Meteor Storm global | smoke test PASS (inclui build de 35 troféus) |
+| 18:59 | **v0.4 publicada**: visual reformulado (9 famílias procedurais, animação local, terrenos com cristais), Códice (+5%/nível descoberto), troféu e título de status, painel de próxima descoberta, Meteor Storm global | smoke test PASS (inclui build de 35 troféus) |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).

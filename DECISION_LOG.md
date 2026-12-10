@@ -30,7 +30,7 @@ A Luau Execution API carrega o place salvo num servidor Roblox headless. O servi
 ## D-009 · 2026-12-10 17:26Z · Público 16+ e taxa de 1000 Robux
 Liberar o jogo para menores de 16 custaria 1000 Robux. O prompt proíbe gastar dinheiro externo ou do organizador. Reinvestimento só é permitido com receita **efetivamente disponível** gerada pelo próprio jogo. Decisão: operar como 16+. Se até o fim da janela houver ≥1000 Robux *disponíveis* (não pendentes) gerados pelo jogo, reavaliar o reinvestimento nessa liberação. Consequência estratégica: comunicação e equilíbrio voltados a adolescentes mais velhos e adultos (estilo idle/estratégia "relaxante"), com sessões mais longas e monetização de conveniência.
 
-## D-010 · 2026-12-10 ~19:10Z · Resposta ao feedback de qualidade (visual, progresso, propósito)
+## D-010 · 2026-12-10 ~18:59Z · Resposta ao feedback de qualidade (visual, progresso, propósito)
 Diagnóstico próprio: (1) meteoros eram esferas lisas e os terrenos, caixas planas; (2) faltava um objetivo explícito na tela; (3) descobrir níveis novos não trazia vantagem duradoura nem status visível.
 Decisões (v0.4):
 - **Visual:** 9 famílias de modelos procedurais com materiais nativos (Pebble/Rock com crateras, Glacier+Ice, CrackedLava+Fire, Foil metálico, gemas de Glass com núcleo Neon, planetas com atmosfera ForceField e anéis, estrelas com coroa, galáxias com discos, buraco negro com disco de acreção). Animação local de queda, rotação e flutuação. Terrenos com anéis de neon e cristais.
