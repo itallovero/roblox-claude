@@ -4,7 +4,7 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-10T21:35:00Z",
+  "last_updated": "2026-12-11T06:01:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
@@ -44,5 +44,11 @@
     "sessions_ended": 2,
     "purchases": 0,
     "note": "Atividade atribuída a testes do organizador; não contabilizada como aquisição"
+  },
+  "day1_summary": {
+    "organic_players": 0,
+    "peak_ccu_organic": 0,
+    "robux_gross": 0,
+    "published_versions": 12
   }
 }

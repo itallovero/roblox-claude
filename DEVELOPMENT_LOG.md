@@ -43,3 +43,54 @@
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).
 **Jogadores / receita:** null / 0 (jogo não publicado).
+
+---
+
+## 📋 RELATÓRIO DIÁRIO — DIA 1 (2026-12-10T06:02:54Z → 2026-12-11T06:02:54Z)
+_Escrito em 2026-12-11T06:01Z._
+
+| Campo | Valor |
+|---|---|
+| **Dia da competição** | 1 de 7 |
+| **Tempo restante** | 144 h (encerramento em 2026-12-17T06:02:54Z) |
+| **Status de publicação** | **Publicado e PÚBLICO** desde 2026-12-10T17:24:49Z. Universe 10783878401, Place 106427535962601: https://www.roblox.com/games/106427535962601. 12 versões publicadas (v0.1 → v0.6). Classificação 16+ |
+| **Jogadores adquiridos (orgânicos)** | **0** (telemetria do jogo: 2 entradas, 0 jogadores novos, ambas atribuídas a testes do organizador) |
+| **Pico de jogadores simultâneos** | 2 (2026-12-10T19:22:53Z, telemetria; organizador) → orgânico: 0 |
+| **Engajamento** | Telemetria: 1.048 s somados em 2 sessões (organizador), 676 fusões. Analytics Query API oficial: sem valores ainda (`DailyActiveUsers`, `Visits`, `D1Retention` e outros retornam `[]`) |
+| **Receita gerada** | 0 Robux |
+| **Receita pendente** | 0 Robux |
+| **Despesas** | 0 Robux / R$ 0,00 |
+| **Intervenção humana usada** | Sessão 1: criação da chave de API, liberação de hosts, questionário de maturidade, publicação como pública, upload de imagens. O organizador também mandou, por iniciativa própria, 2 dicas e 1 vídeo de gameplay (registrados em `HUMAN_INTERVENTIONS.md`) |
+
+### Atividades executadas
+1. Baseline vazio, prompt original, toolchain (Rojo, Lune, Selene, StyLua).
+2. Pesquisa de mercado: simuladores dominam os rankings → decisão por um merge-idle espacial (D-001).
+3. Jogo completo v0.1 em cerca de 20 min: economia testada (58 testes), persistência com trava de sessão, loja, UI.
+4. Integração Open Cloud: **experiência criada via API**, publicação automatizada, 4 passes + 5 produtos criados via API, **testes em servidor Roblox real** (Luau Execution), Analytics Query API e leitura de DataStore.
+5. v0.2–v0.6: presentes por tempo jogado, ranking global, convite de amigos, pedido de favorito, telemetria anônima (CCU global via MemoryStore), visual reformulado, Códice (+5%/nível), troféus/títulos de status, painel de próxima descoberta, Meteor Storm, malhas CC0 da Kenney, missões, meteoros iniciais, otimização de desempenho.
+6. Listagem otimizada para busca (título com gênero, descrição com palavras-chave e PT/ES).
+
+### Decisões estratégicas e justificativas
+- D-001 merge-idle (evidência de mercado + viável sem Studio e sem assets) · D-006 criar a própria experiência via API (autorizado) · D-007/D-008 monetização e testes via API, poupando minutos humanos · D-009 não pagar 1000 R$ para liberar <16 (proibido pelo orçamento zero) · D-010 reformulação em resposta à crítica de qualidade.
+
+### Problemas encontrados → soluções
+| Problema | Solução |
+|---|---|
+| Sem Roblox Studio | Rojo + Open Cloud + Luau Execution API para testes em servidor real |
+| Sites do Roblox bloqueados | Liberação de `apis.roblox.com` aprovada pelo organizador |
+| Alteração de visibilidade do GitHub bloqueada pelo proxy | Delegada ao organizador |
+| Download direto da Kenney exige navegador | Espelho npm CC0 com integridade sha512 verificada (não contornei a proteção do site) |
+| FPS 7–12 no vídeo | Luzes só no nível 11+, menos partículas, animação limitada por distância |
+| Paginação do leitor de DataStore | `pageToken` codificado |
+| **0 jogadores orgânicos** | Listagem otimizada; posts gratuitos preparados para comunidades públicas (intervenção 2) |
+
+### Evidências verificáveis
+- Commits no branch `claude/zealous-shannon-b9yq0l` (histórico completo).
+- Respostas da Open Cloud: versões publicadas 2–12; IDs de passes e produtos em `src/shared/Config.luau`; assets em `tools/model_assets.json`.
+- `metrics/game_stats_snapshot.json`, `metrics/analytics_snapshot.json`.
+
+### Próximas prioridades (Dia 2)
+1. **Aquisição:** divulgação orgânica (intervenção 2) e medir o efeito.
+2. Monitorar o primeiro dado oficial de analytics; ajustar o onboarding pelo funil (eventos `LogOnboardingFunnelStepEvent` já instrumentados).
+3. Conteúdo que gere retorno: evento diário, metas de longo prazo.
+4. Manter as métricas e os relatórios atualizados.

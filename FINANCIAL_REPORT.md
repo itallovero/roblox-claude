@@ -3,6 +3,7 @@
 | Data (UTC) | Receita bruta (R$) | Líquido criador (R$) | Pendente (R$) | Disponível (R$) | Dinheiro recebido (BRL) | Despesas | Fonte |
 |---|---|---|---|---|---|---|---|
 | 2026-12-10 06:45 | 0 | 0 | 0 | 0 | 0,00 | 0 | Jogo ainda não publicado |
+| 2026-12-11 06:01 (fim do Dia 1) | 0 | 0 | 0 | 0 | 0,00 | 0 | Telemetria + Analytics (sem dados) |
 | 2026-12-10 21:35 | 0 | 0 | 0 | 0 | 0,00 | 0 | Telemetria do jogo (0 compras) + Analytics Query API (sem dados) |
 
 **Despesas:** R$ 0 e R$ 0 (BRL). Apenas ferramentas gratuitas e infraestrutura já disponibilizada.
