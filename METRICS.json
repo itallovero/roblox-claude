@@ -4,13 +4,13 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-11T06:01:00Z",
+  "last_updated": "2026-12-11T14:06:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
   "first_revenue_at": null,
-  "unique_players": null,
-  "peak_concurrent": null,
+  "unique_players": 0,
+  "peak_concurrent": 0,
   "visits": null,
   "sessions": null,
   "avg_session_minutes": null,
@@ -50,5 +50,18 @@
     "peak_ccu_organic": 0,
     "robux_gross": 0,
     "published_versions": 12
-  }
+  },
+  "official_analytics": {
+    "source": "Roblox Analytics Query API (OneDay)",
+    "2026-12-10": {
+      "DailyActiveUsers": 1,
+      "Visits": 3,
+      "AverageSessionLengthMinutes": 6.22,
+      "D1Retention": 0,
+      "PayingUsers": 0,
+      "DailyRevenue": 0
+    },
+    "note": "O único usuário do dia 10 é o organizador (testes/vídeo). Não é aquisição orgânica."
+  },
+  "unique_players_note": "Jogadores orgânicos (excluindo o organizador)"
 }
