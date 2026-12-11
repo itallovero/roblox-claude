@@ -20,7 +20,9 @@ local pending = {
 	robuxGross = 0,
 	sessionSeconds = 0,
 	sessionsEnded = 0,
+	clientErrors = 0,
 }
+local errorSamples: { string } = {}
 
 local store: DataStore? = nil
 local ccuMap: MemoryStoreSortedMap? = nil
@@ -28,6 +30,15 @@ pcall(function()
 	store = DataStoreService:GetDataStore("MeteorMerge_Stats")
 	ccuMap = MemoryStoreService:GetSortedMap("MeteorMerge_CCU")
 end)
+
+-- Stores up to 5 distinct client error messages (script path + message, no player data).
+function Stats.clientError(message: string)
+	pending.clientErrors += 1
+	local short = string.sub(message, 1, 200)
+	if #errorSamples < 5 and not table.find(errorSamples, short) then
+		table.insert(errorSamples, short)
+	end
+end
 
 function Stats.add(field: string, amount: number?)
 	if (pending :: any)[field] ~= nil then
@@ -45,6 +56,8 @@ local function flush(globalCcu: number?)
 		return
 	end
 	local snapshot = table.clone(pending)
+	local samples = errorSamples
+	errorSamples = {}
 	for k in pending do
 		(pending :: any)[k] = 0
 	end
@@ -58,6 +71,14 @@ local function flush(globalCcu: number?)
 				if globalCcu and globalCcu > (d.peakCcu or 0) then
 					d.peakCcu = globalCcu
 					d.peakCcuAt = os.date("!%Y-%m-%dT%H:%M:%SZ")
+				end
+				if #samples > 0 then
+					d.errorSamples = d.errorSamples or {}
+					for _, e in samples do
+						if #d.errorSamples < 10 and not table.find(d.errorSamples, e) then
+							table.insert(d.errorSamples, e)
+						end
+					end
 				end
 				d.updatedAt = os.date("!%Y-%m-%dT%H:%M:%SZ")
 				return d

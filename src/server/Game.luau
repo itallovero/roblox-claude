@@ -29,6 +29,10 @@ ActionRemote.Parent = remotes
 local StateRemote = Instance.new("RemoteEvent")
 StateRemote.Name = "State"
 StateRemote.Parent = remotes
+local ErrorRemote = Instance.new("RemoteEvent")
+ErrorRemote.Name = "ClientError"
+ErrorRemote.Parent = remotes
+local errorBudget: { [Player]: number } = {}
 local NotifyRemote = Instance.new("RemoteEvent")
 NotifyRemote.Name = "Notify"
 NotifyRemote.Parent = remotes
@@ -609,6 +613,17 @@ function Actions.claimDaily(s: Session)
 	logEconomy(s.player, true, reward, p.cash, "Onboarding", "Daily")
 	notify(s.player, string.format("Day %d reward: +%s cash!", p.streak, Economy.format(reward)), "reward")
 end
+
+ErrorRemote.OnServerEvent:Connect(function(player, message)
+	if type(message) ~= "string" then
+		return
+	end
+	local n = (errorBudget[player] or 0) + 1
+	errorBudget[player] = n
+	if n <= 5 then
+		Stats.clientError(message)
+	end
+end)
 
 ActionRemote.OnServerEvent:Connect(function(player, action, arg)
 	local s = sessions[player]

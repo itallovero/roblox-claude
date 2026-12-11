@@ -102,3 +102,4 @@ _Escrito em 2026-12-11T06:01Z._
 | 10:02 | Ciclo autônomo: PUBLIC; 0 jogadores orgânicos; analytics oficial ainda vazio | `metrics/` |
 | 10:04 | **v0.7**: livro do Códice (35 níveis; descobertos com nome e renda, bloqueados como ???), menu lateral compactado | smoke test PASS |
 | 14:06 | Ciclo autônomo: primeiros dados oficiais do analytics (10/12: DAU 1, Visits 3, sessão média de 6,2 min, D1 0%, receita 0), todos do organizador. 11/12 até agora: 0 entradas. Intervenção 2 ainda pendente | `metrics/analytics_snapshot.json` |
+| 18:08 | Ciclo: 0 jogadores no dia 11. **v0.7.1**: telemetria anônima de erros do cliente (ScriptContext.Error → contagem + até 10 amostras sem identidade do jogador) para detectar UI quebrada | smoke test PASS |
