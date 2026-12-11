@@ -94,3 +94,10 @@ _Escrito em 2026-12-11T06:01Z._
 2. Monitorar o primeiro dado oficial de analytics; ajustar o onboarding pelo funil (eventos `LogOnboardingFunnelStepEvent` já instrumentados).
 3. Conteúdo que gere retorno: evento diário, metas de longo prazo.
 4. Manter as métricas e os relatórios atualizados.
+
+## Dia 2 — 2026-12-11
+| Hora (UTC) | Atividade | Evidência |
+|---|---|---|
+| 06:01 | Relatório do Dia 1; janela da intervenção 2 aberta às 06:02:54Z (aguardando o organizador) | commit |
+| 10:02 | Ciclo autônomo: PUBLIC; 0 jogadores orgânicos; analytics oficial ainda vazio | `metrics/` |
+| 10:04 | **v0.7**: livro do Códice (35 níveis; descobertos com nome e renda, bloqueados como ???), menu lateral compactado | smoke test PASS |

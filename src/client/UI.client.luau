@@ -197,18 +197,19 @@ end)
 ----------------------------------------------------------------------
 local left = Instance.new("Frame")
 left.BackgroundTransparency = 1
-left.Size = UDim2.fromOffset(130, 370)
-left.Position = UDim2.new(0, 10, 0.5, -120)
+left.Size = UDim2.fromOffset(130, 390)
+left.Position = UDim2.new(0, 10, 0.5, -130)
 left.Parent = gui
 local ll = Instance.new("UIListLayout")
 ll.Padding = UDim.new(0, 8)
 ll.Parent = left
-local shopBtn = button(left, "🛒 SHOP", Color3.fromRGB(255, 190, 40), UDim2.fromOffset(130, 64), UDim2.new())
-local dailyBtn = button(left, "🎁 Daily", Color3.fromRGB(70, 200, 200), UDim2.fromOffset(130, 64), UDim2.new())
-local boostBtn = button(left, "⚡ 3x Boost", Color3.fromRGB(220, 80, 255), UDim2.fromOffset(130, 64), UDim2.new())
+local shopBtn = button(left, "🛒 SHOP", Color3.fromRGB(255, 190, 40), UDim2.fromOffset(130, 56), UDim2.new())
+local dailyBtn = button(left, "🎁 Daily", Color3.fromRGB(70, 200, 200), UDim2.fromOffset(130, 56), UDim2.new())
+local boostBtn = button(left, "⚡ 3x Boost", Color3.fromRGB(220, 80, 255), UDim2.fromOffset(130, 56), UDim2.new())
 
-local giftBtn = button(left, "🎁 Gift", Color3.fromRGB(255, 110, 150), UDim2.fromOffset(130, 64), UDim2.new())
-local inviteBtn = button(left, "👋 Invite", Color3.fromRGB(80, 150, 255), UDim2.fromOffset(130, 64), UDim2.new())
+local codexBtn = button(left, "📖 Codex", Color3.fromRGB(140, 90, 255), UDim2.fromOffset(130, 56), UDim2.new())
+local giftBtn = button(left, "🎁 Gift", Color3.fromRGB(255, 110, 150), UDim2.fromOffset(130, 56), UDim2.new())
+local inviteBtn = button(left, "👋 Invite", Color3.fromRGB(80, 150, 255), UDim2.fromOffset(130, 56), UDim2.new())
 giftBtn.Activated:Connect(function()
 	Action:FireServer("claimGift")
 end)
@@ -228,11 +229,76 @@ dailyBtn.Activated:Connect(function()
 end)
 
 ----------------------------------------------------------------------
+-- Codex book: all 35 tiers, locked ones shown as "???"
+----------------------------------------------------------------------
+local codexFrame = Instance.new("Frame")
+codexFrame.Size = UDim2.fromOffset(640, 440)
+codexFrame.Position = UDim2.new(0.5, -320, 0.5, -220)
+codexFrame.BackgroundColor3 = Color3.fromRGB(25, 15, 50)
+codexFrame.Visible = false
+corner(codexFrame, 18)
+stroke(codexFrame, Color3.fromRGB(140, 100, 255), 4)
+codexFrame.Parent = gui
+local codexTitle = label(codexFrame, "COSMIC CODEX", UDim2.new(1, -80, 0, 40), UDim2.fromOffset(20, 8), Color3.fromRGB(200, 170, 255))
+local codexClose = button(codexFrame, "X", Color3.fromRGB(200, 50, 70), UDim2.fromOffset(44, 44), UDim2.new(1, -54, 0, 8))
+codexClose.Activated:Connect(function()
+	codexFrame.Visible = false
+end)
+local codexScroll = Instance.new("ScrollingFrame")
+codexScroll.Size = UDim2.new(1, -30, 1, -66)
+codexScroll.Position = UDim2.fromOffset(15, 56)
+codexScroll.BackgroundTransparency = 1
+codexScroll.ScrollBarThickness = 8
+codexScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+codexScroll.CanvasSize = UDim2.new()
+codexScroll.Parent = codexFrame
+local codexGrid = Instance.new("UIGridLayout")
+codexGrid.CellSize = UDim2.fromOffset(112, 96)
+codexGrid.CellPadding = UDim2.fromOffset(8, 8)
+codexGrid.SortOrder = Enum.SortOrder.LayoutOrder
+codexGrid.Parent = codexScroll
+type CodexCell = { frame: Frame, orb: Frame, name: TextLabel }
+local codexCells: { CodexCell } = {}
+for t = 1, Config.MAX_TIER do
+	local cell = Instance.new("Frame")
+	cell.LayoutOrder = t
+	cell.BackgroundColor3 = Color3.fromRGB(40, 28, 75)
+	corner(cell, 12)
+	cell.Parent = codexScroll
+	local orb = Instance.new("Frame")
+	orb.Size = UDim2.fromOffset(40, 40)
+	orb.Position = UDim2.new(0.5, -20, 0, 6)
+	corner(orb, 20)
+	stroke(orb, Color3.new(1, 1, 1), 2)
+	orb.Parent = cell
+	local num = label(orb, tostring(t), UDim2.fromScale(1, 1), UDim2.new(), Color3.new(1, 1, 1))
+	num.ZIndex = 2
+	local name = label(cell, "???", UDim2.new(1, -8, 0, 40), UDim2.fromOffset(4, 50))
+	name.TextWrapped = true
+	codexCells[t] = { frame = cell, orb = orb, name = name }
+end
+local function refreshCodex(best: number)
+	for t, c in codexCells do
+		local info = Config.TIERS[t]
+		if t <= best then
+			c.orb.BackgroundColor3 = info.color
+			c.name.Text = info.name .. "\n+" .. Economy.format(Economy.incomeOfTier(t)) .. "/s"
+			c.name.TextColor3 = Color3.new(1, 1, 1)
+		else
+			c.orb.BackgroundColor3 = Color3.fromRGB(20, 15, 35)
+			c.name.Text = if t == best + 1 then "NEXT: ???" else "???"
+			c.name.TextColor3 = Color3.fromRGB(130, 120, 170)
+		end
+	end
+	codexTitle.Text = string.format("COSMIC CODEX  %d/%d  (+%d%% income)", best, Config.MAX_TIER, math.floor((best - 1) * Config.CODEX_BONUS * 100 + 0.5))
+end
+
+----------------------------------------------------------------------
 -- Missions panel (top-left)
 ----------------------------------------------------------------------
 local missions = Instance.new("Frame")
-missions.Size = UDim2.fromOffset(290, 150)
-missions.Position = UDim2.fromOffset(10, 54)
+missions.Size = UDim2.fromOffset(290, 140)
+missions.Position = UDim2.fromOffset(10, 48)
 missions.BackgroundColor3 = Color3.fromRGB(30, 18, 60)
 missions.BackgroundTransparency = 0.15
 corner(missions, 12)
@@ -415,6 +481,13 @@ local confirmRebirthUntil = 0
 local favoritePrompted = false
 local lastState: any = nil
 
+codexBtn.Activated:Connect(function()
+	codexFrame.Visible = not codexFrame.Visible
+	if codexFrame.Visible and lastState then
+		refreshCodex(lastState.codex)
+	end
+end)
+
 rebirthBtn.Activated:Connect(function()
 	if not lastState or not lastState.canRebirth then
 		Action:FireServer("rebirth") -- server explains requirement
@@ -494,6 +567,9 @@ local function applyState(st: any)
 		)
 	end
 	barFill.Size = UDim2.fromScale(st.codex / Config.MAX_TIER, 1)
+	if codexFrame.Visible then
+		refreshCodex(st.codex)
+	end
 
 	local t, ok = costText("Buy " .. Config.TIERS[st.spawnTier].name, st.buyCost, st.cash)
 	buyBtn.Text = t
