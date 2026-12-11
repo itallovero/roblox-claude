@@ -38,17 +38,17 @@ O organizador forneceu uma chave de API **compartilhada**. Medidas adotadas:
 
 ---
 
-## Sessão 2 — roteiro (janela a partir de 2026-12-11T06:02:54Z)
-Objetivo: validar o **cliente** (interface), que não pode ser testado pela Open Cloud. Use uma conta de teste comum: compras e avaliações estão fora (regra de integridade), só testes.
+## Sessão 2 — roteiro (janela a partir de 2026-12-11T06:02:54Z) — revisado 01:35Z
+Situação: jogo público há ~8 h e **0 jogadores orgânicos**. A descoberta é o gargalo. O vídeo do organizador já cobriu o teste de cliente.
 
-**P1 — Teste de jogo (≈6 min)**: abrir https://www.roblox.com/games/106427535962601 no celular **e/ou** no PC.
-1. Confirmar que aparecem: dinheiro no topo, botões à direita (Buy, Merge All, Faster Spawns, Better Meteors, +1 Slot, Rebirth) e à esquerda (Shop, Daily, Boost, Gift, Invite).
-2. Tocar em 2 meteoros com o mesmo número e conferir se eles se fundem.
-3. Abrir o **SHOP**: ver os cartões (só abrir; não comprar).
-4. No PC: apertar **F9** → aba *Client* → copiar/fotografar qualquer linha vermelha. Me enviar o texto ou a foto.
-5. Dizer em uma frase o que foi confuso ou feio.
+**P1 — Divulgação orgânica em comunidades públicas (≈6 min)**. Textos prontos em `marketing/POSTS.md`. Não usar seguidores, grupos ou redes pessoais (regra do prompt).
+1. Postar em **r/robloxgamedev** (flair Creation/Showcase) com `marketing/thumbnail_1.png`.
+2. Se a conta tiver acesso: **DevForum → Creations Feedback**.
+3. Colar no chat os links dos posts (evidência).
 
-**P2 — (≈1 min)** Se ainda não foi feito: repositório GitHub → privado.
+**P2 — (≈2 min)** Conferir se o ícone e as thumbnails aparecem na página do jogo; se não, enviar (`marketing/`).
+
+**P3 — (≈1 min)** Repositório GitHub → privado, se ainda não feito.
 
 ---
 

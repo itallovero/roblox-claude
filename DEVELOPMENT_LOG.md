@@ -37,6 +37,8 @@
 | 21:30 | Ciclo autônomo 2. Telemetria: 2 entradas, 0 jogadores novos, pico de 2 simultâneos (19:22Z), sem compras. Atividade só do organizador; **nenhum jogador orgânico ainda**. Analytics oficial ainda vazio | `metrics/game_stats_snapshot.json` |
 | 21:31 | Listagem otimizada para busca: título "Meteor Merge 🪐 Space Idle Simulator", descrição com palavras-chave do gênero e frases em PT/ES | PATCH place HTTP 200 |
 | 21:32 | **v0.6**: missões rotativas (3 ativas: fundir, comprar, criar nível, melhorar, jogar X min) com recompensa; 4 meteoros iniciais para jogadores novos (primeira fusão em segundos) | smoke test PASS |
+| 01:33 (11/12) | Ciclo autônomo 3: universe PUBLIC; telemetria sem alteração (0 jogadores orgânicos, 0 compras); analytics oficial vazio. Corrigido o bug de paginação (`pageToken` sem codificação) em `tools/game_stats.py` | `metrics/` |
+| 01:36 | Textos de divulgação orgânica prontos (`marketing/POSTS.md`) e roteiro da intervenção 2 revisado com foco em descoberta | `HUMAN_INTERVENTIONS.md` |
 
 **Problemas:** o proxy bloqueia a alteração de visibilidade do repositório (HTTP 403), e por isso essa tarefa foi para a intervenção humana. O Selene não baixa o padrão "roblox" (host bloqueado), então uso o padrão `luau`.
 **Status de publicação:** **PÚBLICO desde 17:24:49Z** (16+).

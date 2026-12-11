@@ -1,7 +1,7 @@
 """Reads the game's own anonymous aggregate telemetry (DataStore MeteorMerge_Stats) and the
 number of saved player profiles (count only, no IDs) for the authorized universe via Open Cloud.
 Writes metrics/game_stats_snapshot.json. Usage: python3 tools/game_stats.py"""
-import json, os, urllib.request, urllib.error, datetime
+import json, os, urllib.request, urllib.error, urllib.parse, datetime
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 U = json.load(open(os.path.join(ROOT, "tools", "authorized_target.json")))["universe_id"]
@@ -32,7 +32,7 @@ out["days"] = days
 # Count saved profiles (players who ever loaded data) — count only.
 count, token = 0, ""
 for _ in range(100):
-    r = get(f"{B}/MeteorMerge_v1/entries?maxPageSize=256" + (f"&pageToken={token}" if token else ""))
+    r = get(f"{B}/MeteorMerge_v1/entries?maxPageSize=256" + (f"&pageToken={urllib.parse.quote(token, safe='')}" if token else ""))
     count += len(r.get("dataStoreEntries", []))
     token = r.get("nextPageToken", "")
     if not token:
