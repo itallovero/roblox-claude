@@ -152,3 +152,4 @@ _Escrito em 2026-12-12T06:01Z._
 |---|---|---|
 | 06:01 | Relatório do Dia 2; roteiro da sessão 3 | commit |
 | 12:02 | Ciclo: PUBLIC; 0 entradas desde 10/12; analytics sem pontos para 11/12 (dias sem usuários não aparecem). Sessão 3 pendente | `metrics/` |
+| 18:04 | Ciclo: PUBLIC; 0 entradas; 0 erros de cliente. Sessão 3 pendente | `metrics/` |

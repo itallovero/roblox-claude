@@ -1,6 +1,6 @@
 {
   "universe_id": "10783878401",
-  "queried_at": "2026-12-12T12:02:52Z",
+  "queried_at": "2026-12-12T18:04:30Z",
   "source": "In-game aggregate telemetry (DataStore MeteorMerge_Stats) via Open Cloud; robuxGross is in-game recorded gross price, NOT official revenue",
   "global": {
     "clientErrors": 0,
