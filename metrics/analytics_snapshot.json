@@ -1,6 +1,6 @@
 {
   "universe_id": "10783878401",
-  "queried_at": "2026-12-12T06:00:40Z",
+  "queried_at": "2026-12-12T12:02:55Z",
   "source": "Roblox Open Cloud Analytics Query API (beta), granularity OneDay",
   "metrics": {
     "DailyActiveUsers": {

@@ -146,3 +146,9 @@ _Escrito em 2026-12-12T06:01Z._
 1. Intervenção 3: divulgação em comunidades públicas + verificação rápida do cliente.
 2. Ao primeiro tráfego: analisar o funil de onboarding (eventos já instrumentados), os erros de cliente e a conversão na loja.
 3. Seguir com os ciclos de monitoramento e manter os relatórios.
+
+## Dia 3 — 2026-12-12
+| Hora (UTC) | Atividade | Evidência |
+|---|---|---|
+| 06:01 | Relatório do Dia 2; roteiro da sessão 3 | commit |
+| 12:02 | Ciclo: PUBLIC; 0 entradas desde 10/12; analytics sem pontos para 11/12 (dias sem usuários não aparecem). Sessão 3 pendente | `metrics/` |
