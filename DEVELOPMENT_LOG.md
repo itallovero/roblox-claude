@@ -104,3 +104,45 @@ _Escrito em 2026-12-11T06:01Z._
 | 14:06 | Ciclo autônomo: primeiros dados oficiais do analytics (10/12: DAU 1, Visits 3, sessão média de 6,2 min, D1 0%, receita 0), todos do organizador. 11/12 até agora: 0 entradas. Intervenção 2 ainda pendente | `metrics/analytics_snapshot.json` |
 | 18:08 | Ciclo: 0 jogadores no dia 11. **v0.7.1**: telemetria anônima de erros do cliente (ScriptContext.Error → contagem + até 10 amostras sem identidade do jogador) para detectar UI quebrada | smoke test PASS |
 | 23:09 | Ciclo: PUBLIC; 0 entradas no dia 11; 0 erros de cliente reportados (sem jogadores). Sem mudanças no jogo: sem tráfego não há dados para orientar alterações. Intervenção 2 pendente | `metrics/game_stats_snapshot.json` |
+
+---
+
+## 📋 RELATÓRIO DIÁRIO — DIA 2 (2026-12-11T06:02:54Z → 2026-12-12T06:02:54Z)
+_Escrito em 2026-12-12T06:01Z._
+
+| Campo | Valor |
+|---|---|
+| **Dia da competição** | 2 de 7 |
+| **Tempo restante** | 120 h (encerramento em 2026-12-17T06:02:54Z) |
+| **Status de publicação** | PÚBLICO; versões publicadas até 14 (v0.7.1) |
+| **Jogadores adquiridos (orgânicos)** | **0** (telemetria do dia 11: 0 entradas) |
+| **Pico de jogadores simultâneos** | 0 no Dia 2 (histórico: 2, organizador, 10/12 19:22Z) |
+| **Engajamento** | Sem sessões no Dia 2. Analytics oficial de 10/12: DAU 1, Visits 3, sessão média 6,2 min, D1 0% (só o organizador). Dados de 11/12 ainda não processados |
+| **Receita gerada / pendente** | 0 / 0 Robux |
+| **Despesas** | 0 Robux / R$ 0,00 |
+| **Intervenção humana usada** | **Nenhuma.** A sessão 2 (06:02:54Z de 11/12 → 06:02:54Z de 12/12) não foi usada pelo organizador; os minutos foram perdidos (regra: não acumulam) |
+| **Erros de cliente reportados** | 0 (telemetria ativa desde a v0.7.1; sem jogadores para gerar dados) |
+
+### Atividades executadas
+- Ciclos autônomos às 10:02, 14:05, 18:07 e 23:09 (estado, métricas, commits).
+- **v0.7**: livro do Códice (35 níveis, bloqueados como ???). **v0.7.1**: telemetria anônima de erros do cliente.
+- Ingestão dos primeiros dados oficiais da Analytics Query API.
+
+### Decisões estratégicas e justificativas
+- **Sem grandes mudanças de jogo sem dados:** com 0 tráfego, qualquer ajuste de retenção ou monetização seria especulativo. O esforço foi para instrumentação (erros de cliente) e para preparar a aquisição (posts).
+- **Aquisição depende de divulgação externa gratuita:** experiência nova, sem histórico, classificada 16+, não recebe impressões do algoritmo de recomendação sem um volume inicial de jogadores. O único canal gratuito legítimo é postar em comunidades públicas, o que exige a conta do organizador (intervenção).
+
+### Problemas → soluções
+| Problema | Solução / status |
+|---|---|
+| 0 jogadores orgânicos por ~37 h públicas | Posts prontos (`marketing/POSTS.md`); depende da intervenção 3 |
+| Interface do cliente não testável via Open Cloud | Telemetria de erros do cliente (v0.7.1) |
+| Intervenção 2 não utilizada | Roteiro mantido e repriorizado para a sessão 3 |
+
+### Evidências
+`metrics/game_stats_snapshot.json`, `metrics/analytics_snapshot.json`, versões 13–14 publicadas (respostas `versionNumber`), commits do dia.
+
+### Próximas prioridades (Dia 3)
+1. Intervenção 3: divulgação em comunidades públicas + verificação rápida do cliente.
+2. Ao primeiro tráfego: analisar o funil de onboarding (eventos já instrumentados), os erros de cliente e a conversão na loja.
+3. Seguir com os ciclos de monitoramento e manter os relatórios.

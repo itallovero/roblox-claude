@@ -4,6 +4,7 @@ Limite: 1 sessão por período de 24 h, máximo de 10 minutos. Período 1 = 2026
 
 | # | Período | Início (UTC) | Fim (UTC) | Duração | Status |
 |---|---------|--------------|-----------|---------|--------|
+| 2 | Dia 2 | — | — | 0 min | **Não utilizada** pelo organizador (minutos perdidos) |
 | 1 | Dia 1 | _horário informado pelo organizador_ | ~17:25 (evidência: `updateTime` do Universe 2026-12-10T17:24:49Z) | _a confirmar_ | Chave de API salva no cofre; autorização para criar a experiência própria; questionário respondido; experiência **PUBLIC** (16+). ícone e thumbnails enviados ao organizador; respostas do questionário orientadas (Simulation; social hangout: No; criação livre: No; conteúdo de outras experiências: No; interação com IA generativa: No). O organizador declarou a sessão encerrada ("tempo de ajuda acabou"), com tudo configurado |
 
 ---
@@ -61,3 +62,18 @@ Tipo: avaliação de qualidade (crítica de produto), sem solução prescrita. A
 2. Vídeo de gameplay (100 s) gravado pelo organizador. Revelou FPS baixo, poluição visual e um bug de texto. Os passes aparecem como "OWNED" porque o dono da experiência os possui automaticamente; não há compras reais nem métricas contaminadas.
 3. Aprovação de liberação de rede para `kenney.nl` (prompt do ambiente).
 O organizador declarou: "última ajuda que dou hoje".
+
+---
+
+## Sessão 3 — roteiro (janela 2026-12-12T06:02:54Z → 2026-12-13T06:02:54Z)
+Situação: ~37 h público, **0 jogadores orgânicos**. A divulgação é a única alavanca restante que o agente não executa sozinho.
+
+**P1 — Divulgação (≈6 min)**: publicar os textos de `marketing/POSTS.md`
+1. r/robloxgamedev (flair Creation/Showcase) + `marketing/thumbnail_1.png`.
+2. DevForum → Creations Feedback (se a conta tiver acesso).
+3. Colar os links no chat.
+Não usar seguidores, grupos ou redes pessoais.
+
+**P2 — Verificação do cliente (≈2 min)**: entrar no jogo 1 minuto e confirmar que a UI aparece (menu lateral com o botão 📖 Codex, painel MISSIONS). Sem compras.
+
+**P3 — (≈1 min)** Página do jogo com ícone e thumbnails? Repositório privado?
