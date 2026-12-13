@@ -4,7 +4,7 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-13T14:05:00Z",
+  "last_updated": "2026-12-13T17:05:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
@@ -13,7 +13,7 @@
   "peak_concurrent": 1,
   "visits": null,
   "sessions": null,
-  "avg_session_minutes": null,
+  "avg_session_minutes": 11.2,
   "d1_retention": null,
   "d7_retention": null,
   "unique_buyers": null,
@@ -79,14 +79,16 @@
     "robux_gross": 0
   },
   "day4_partial": {
-    "joins": 3,
+    "joins": 4,
     "new_players": 2,
-    "session_seconds_ended": 306,
-    "sessions_ended": 2,
-    "merges": 771,
+    "sessions_ended": 4,
+    "session_seconds_ended": 2696,
+    "avg_session_minutes_ingame": 11.2,
+    "merges": 1510,
+    "rebirths": 0,
     "purchases": 0,
     "client_errors": 0,
-    "peak_ccu": 1,
-    "peak_ccu_at": "2026-12-13T13:06:20Z"
-  }
+    "peak_ccu": 1
+  },
+  "avg_session_minutes_source": "Telemetria do jogo, 13/12 até 15:01Z"
 }
