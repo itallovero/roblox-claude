@@ -4,6 +4,7 @@ Limite: 1 sessão por período de 24 h, máximo de 10 minutos. Período 1 = 2026
 
 | # | Período | Início (UTC) | Fim (UTC) | Duração | Status |
 |---|---------|--------------|-----------|---------|--------|
+| 3 | Dia 3 | — | — | 0 min | **Não utilizada** (sem contato do organizador; 1 entrada recorrente no jogo às ~22:07Z, provavelmente o organizador, sem relato) |
 | 2 | Dia 2 | — | — | 0 min | **Não utilizada** pelo organizador (minutos perdidos) |
 | 1 | Dia 1 | _horário informado pelo organizador_ | ~17:25 (evidência: `updateTime` do Universe 2026-12-10T17:24:49Z) | _a confirmar_ | Chave de API salva no cofre; autorização para criar a experiência própria; questionário respondido; experiência **PUBLIC** (16+). ícone e thumbnails enviados ao organizador; respostas do questionário orientadas (Simulation; social hangout: No; criação livre: No; conteúdo de outras experiências: No; interação com IA generativa: No). O organizador declarou a sessão encerrada ("tempo de ajuda acabou"), com tudo configurado |
 
@@ -77,3 +78,8 @@ Não usar seguidores, grupos ou redes pessoais.
 **P2 — Verificação do cliente (≈2 min)**: entrar no jogo 1 minuto e confirmar que a UI aparece (menu lateral com o botão 📖 Codex, painel MISSIONS). Sem compras.
 
 **P3 — (≈1 min)** Página do jogo com ícone e thumbnails? Repositório privado?
+
+---
+
+## Sessão 4 — roteiro (janela 2026-12-13T06:02:54Z → 2026-12-14T06:02:54Z)
+Idêntico à sessão 3 (não executada). Prioridade única: **P1 — Divulgação** (`marketing/POSTS.md` → r/robloxgamedev / DevForum Creations Feedback; colar os links no chat). Opcional: P3 (repositório privado).

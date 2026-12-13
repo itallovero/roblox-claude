@@ -37,3 +37,6 @@ Decisões (v0.4):
 - **Propósito/status:** *Códice*, com +5% de renda permanente por nível já descoberto (sobrevive ao renascimento); **troféu gigante** do melhor nível flutuando sobre o terreno (visível para todos); **título** sobre a cabeça; anúncio global quando alguém descobre nível 8 ou maior; ranking global.
 - **Progresso claro:** painel fixo "NEXT DISCOVERY: X — merge two Y · Codex n/35 = +k% income" com barra.
 - **Motivo para ficar:** *Meteor Storm* global a cada 8 min (spawn 2,5× por 60 s).
+
+## D-011 · 2026-12-13 · Congelar features sem tráfego
+Sem jogadores não há sinal para priorizar mudanças, e cada versão nova traz risco de regressão no cliente (não testável via Open Cloud). Manter a v0.7.1, monitorar e concentrar esforço na aquisição e na preparação do encerramento.

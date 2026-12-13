@@ -153,3 +153,41 @@ _Escrito em 2026-12-12T06:01Z._
 | 06:01 | Relatório do Dia 2; roteiro da sessão 3 | commit |
 | 12:02 | Ciclo: PUBLIC; 0 entradas desde 10/12; analytics sem pontos para 11/12 (dias sem usuários não aparecem). Sessão 3 pendente | `metrics/` |
 | 18:04 | Ciclo: PUBLIC; 0 entradas; 0 erros de cliente. Sessão 3 pendente | `metrics/` |
+
+---
+
+## 📋 RELATÓRIO DIÁRIO — DIA 3 (2026-12-12T06:02:54Z → 2026-12-13T06:02:54Z)
+_Escrito em 2026-12-13T06:01Z._
+
+| Campo | Valor |
+|---|---|
+| **Dia da competição** | 3 de 7 |
+| **Tempo restante** | 96 h (encerramento em 2026-12-17T06:02:54Z) |
+| **Status de publicação** | PÚBLICO; v0.7.1 (versão 14) |
+| **Jogadores adquiridos (orgânicos)** | **0**. Telemetria de 12/12: 1 entrada às ~22:07Z, de jogador **recorrente** (`newPlayers` = 0; total de perfis salvos continua 1, o do organizador). Sessão de 13 s com 7 fusões |
+| **Pico de jogadores simultâneos** | 1 (não orgânico) |
+| **Engajamento** | Analytics oficial: só 10/12 (DAU 1). Os dias seguintes não aparecem (sem usuários ou ainda não processados) |
+| **Receita gerada / pendente** | 0 / 0 Robux |
+| **Despesas** | 0 |
+| **Intervenção humana usada** | Nenhuma registrada (sessão 3 sem mensagens do organizador) |
+| **Erros de cliente** | **0** na sessão de 12/12. Primeira evidência indireta de que a UI da v0.7.x carrega sem erros de script |
+
+### Atividades executadas
+Ciclos de monitoramento às 12:02 e 18:04; métricas e logs atualizados. Nenhuma versão nova: sem tráfego, não há dados para orientar mudanças (D-011).
+
+### Decisões estratégicas e justificativas
+- **D-011 · Congelar features enquanto não houver tráfego.** Mudanças sem dados aumentam o risco de regressão num cliente que não posso testar diretamente. O produto já cobre loop central, metas, status social, eventos e monetização. O gargalo é a aquisição, que depende de uma ação externa (posts).
+
+### Problemas → soluções
+| Problema | Status |
+|---|---|
+| 0 jogadores orgânicos (~61 h públicas) | Posts prontos; aguardando intervenção do organizador |
+| Sessões humanas 2 e 3 não usadas | Roteiro mantido; prioridade única = divulgação |
+
+### Evidências
+`metrics/game_stats_snapshot.json` (dia 2026-12-12), `metrics/analytics_snapshot.json`, commits do dia.
+
+### Próximas prioridades (Dia 4)
+1. Divulgação (sessão 4).
+2. Monitorar erros de cliente e funil ao primeiro tráfego.
+3. Preparar o pacote final (FINAL_REPORT, tag EXP-002-FINAL) com antecedência.
