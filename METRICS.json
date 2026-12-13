@@ -4,13 +4,13 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-13T06:01:00Z",
+  "last_updated": "2026-12-13T14:05:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
   "first_revenue_at": null,
-  "unique_players": 0,
-  "peak_concurrent": 0,
+  "unique_players": 2,
+  "peak_concurrent": 1,
   "visits": null,
   "sessions": null,
   "avg_session_minutes": null,
@@ -63,7 +63,7 @@
     },
     "note": "O único usuário do dia 10 é o organizador (testes/vídeo). Não é aquisição orgânica."
   },
-  "unique_players_note": "Jogadores orgânicos (excluindo o organizador)",
+  "unique_players_note": "Jogadores novos (newPlayers) excluindo o perfil do organizador; origem não verificada",
   "day2_summary": {
     "organic_players": 0,
     "joins": 0,
@@ -77,5 +77,16 @@
     "joins_note": "returning player (organizer), 13 s",
     "client_errors": 0,
     "robux_gross": 0
+  },
+  "day4_partial": {
+    "joins": 3,
+    "new_players": 2,
+    "session_seconds_ended": 306,
+    "sessions_ended": 2,
+    "merges": 771,
+    "purchases": 0,
+    "client_errors": 0,
+    "peak_ccu": 1,
+    "peak_ccu_at": "2026-12-13T13:06:20Z"
   }
 }

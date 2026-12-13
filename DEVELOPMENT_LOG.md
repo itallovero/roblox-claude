@@ -191,3 +191,9 @@ Ciclos de monitoramento às 12:02 e 18:04; métricas e logs atualizados. Nenhuma
 1. Divulgação (sessão 4).
 2. Monitorar erros de cliente e funil ao primeiro tráfego.
 3. Preparar o pacote final (FINAL_REPORT, tag EXP-002-FINAL) com antecedência.
+
+## Dia 4 — 2026-12-13
+| Hora (UTC) | Atividade | Evidência |
+|---|---|---|
+| 06:01 | Relatório do Dia 3; roteiro da sessão 4 | commit |
+| 14:02 | **Primeiros jogadores novos (prováveis orgânicos):** 13/12: 3 entradas, `newPlayers`=2, perfis salvos 1→3, pico simultâneo 1 (13:06Z), 771 fusões, 2 sessões encerradas somando 306 s (~2,5 min cada) + 1 sessão em andamento, 0 compras, **0 erros de cliente**. Analytics oficial para 12/12: DAU 1, sessão média 0,33 min (organizador). Não sei se são orgânicos: o organizador não informou nenhuma ação. Ficam classificados como "novos, origem desconhecida" | `metrics/game_stats_snapshot.json` |
