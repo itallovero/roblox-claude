@@ -1,11 +1,11 @@
 {
   "universe_id": "10783878401",
-  "queried_at": "2026-12-14T06:00:40Z",
+  "queried_at": "2026-12-14T12:02:43Z",
   "source": "In-game aggregate telemetry (DataStore MeteorMerge_Stats) via Open Cloud; robuxGross is in-game recorded gross price, NOT official revenue",
   "global": {
     "clientErrors": 0,
-    "joins": 16,
-    "merges": 3872,
+    "joins": 18,
+    "merges": 4554,
     "newPlayers": 2,
     "passPurchases": 0,
     "peakCcu": 2,
@@ -13,15 +13,15 @@
     "productPurchases": 0,
     "rebirths": 0,
     "robuxGross": 0,
-    "sessionSeconds": 7719,
-    "sessionsEnded": 16,
-    "updatedAt": "2026-12-14T05:08:44Z"
+    "sessionSeconds": 8239,
+    "sessionsEnded": 18,
+    "updatedAt": "2026-12-14T09:33:37Z"
   },
   "days": {
     "2026-12-14": {
       "clientErrors": 0,
-      "joins": 5,
-      "merges": 1022,
+      "joins": 7,
+      "merges": 1704,
       "newPlayers": 0,
       "passPurchases": 0,
       "peakCcu": 2,
@@ -29,9 +29,9 @@
       "productPurchases": 0,
       "rebirths": 0,
       "robuxGross": 0,
-      "sessionSeconds": 1533,
-      "sessionsEnded": 6,
-      "updatedAt": "2026-12-14T05:08:44Z"
+      "sessionSeconds": 2053,
+      "sessionsEnded": 8,
+      "updatedAt": "2026-12-14T09:33:38Z"
     },
     "2026-12-13": {
       "clientErrors": 0,

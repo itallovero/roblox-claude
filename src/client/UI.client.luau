@@ -479,6 +479,7 @@ end)
 ----------------------------------------------------------------------
 local confirmRebirthUntil = 0
 local favoritePrompted = false
+local rebirthAnnounced = false
 local lastState: any = nil
 
 codexBtn.Activated:Connect(function()
@@ -498,7 +499,7 @@ rebirthBtn.Activated:Connect(function()
 		Action:FireServer("rebirth")
 	else
 		confirmRebirthUntil = os.clock() + 3
-		toast("Tap Rebirth again to confirm: resets cash & meteors for a permanent bonus.", "info")
+		toast("Tap again to REBIRTH: income x" .. Economy.format(Config.REBIRTH_BONUS) .. " forever! You keep spawn speed, slots & Codex.", "info")
 	end
 end)
 
@@ -598,6 +599,10 @@ local function applyState(st: any)
 	setAffordable(slotBtn, ok)
 
 	if st.canRebirth then
+		if not rebirthAnnounced then
+			rebirthAnnounced = true
+			toast("REBIRTH unlocked! Your income gets x" .. Economy.format(Config.REBIRTH_BONUS) .. " FOREVER. Press Rebirth →", "discovery")
+		end
 		rebirthBtn.Text = "REBIRTH!\nx" .. Economy.format(Config.REBIRTH_BONUS ^ st.rebirths) .. " → x" .. Economy.format(Config.REBIRTH_BONUS ^ (st.rebirths + 1))
 		setAffordable(rebirthBtn, true)
 	else
@@ -665,6 +670,11 @@ task.spawn(function()
 			dailyBtn.Rotation = if dailyBtn.Rotation == 0 then 4 else 0
 		else
 			dailyBtn.Rotation = 0
+		end
+		if lastState and lastState.canRebirth then
+			rebirthBtn.Rotation = if rebirthBtn.Rotation == 0 then 3 else 0
+		else
+			rebirthBtn.Rotation = 0
 		end
 		if lastState and lastState.giftWait == 0 then
 			giftBtn.Rotation = if giftBtn.Rotation == 0 then -4 else 0

@@ -563,7 +563,7 @@ function Actions.rebirth(s: Session)
 	end
 	p.slots = {}
 	p.cash = 30
-	p.spawnLevel = 0
+	-- spawnLevel, bought slots and Codex are kept (rebirth must feel like a gain, not a loss)
 	p.quality = 0
 	p.bestTier = 1
 	p.rebirths += 1
@@ -572,7 +572,7 @@ function Actions.rebirth(s: Session)
 	s.bestStat.Value = 1
 	s.selected = nil
 	Visuals.burst(s.plot.origin.Position + Vector3.new(0, 6, 0), Color3.fromRGB(255, 220, 120), true)
-	notify(s.player, "REBIRTH! Income bonus is now x" .. Economy.format(Config.REBIRTH_BONUS ^ p.rebirths), "discovery")
+	notify(s.player, "REBIRTH! Income x" .. Economy.format(Config.REBIRTH_BONUS ^ p.rebirths) .. " forever. Spawn speed, slots and Codex kept!", "discovery")
 	logFunnel(s.player, 6, "First rebirth")
 	s.dirty = true
 end
@@ -892,6 +892,7 @@ local function onPlayerRemoving(player: Player)
 		task.spawn(Leaderboard.submit, player, s.profile)
 		Stats.add("sessionSeconds", math.floor(os.clock() - s.joinedAt))
 		Stats.add("sessionsEnded")
+		Stats.sessionBestTier(s.profile.bestTier)
 		sessions[player] = nil
 		for _, c in s.connections do
 			c:Disconnect()

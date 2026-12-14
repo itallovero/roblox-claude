@@ -239,3 +239,11 @@ Ciclos às 14:02 e 17:04 (com tráfego); primeiro registro de jogadores novos; a
 1. Verificar se surgem renascimentos após a v0.7.2.
 2. Divulgação (sessão 5).
 3. Começar a preparar o FINAL_REPORT e o pacote de encerramento.
+
+## Dia 5 — 2026-12-14
+| Hora (UTC) | Atividade | Evidência |
+|---|---|---|
+| 12:02 | Ciclo: analytics oficial de 13/12 confirma **DAU 2, 7 visitas, sessão média 12,3 min**. 14/12 até 09:33Z: 7 entradas (recorrentes), 8 sessões, 0 renascimentos, 0 compras, 0 erros | `metrics/` |
+| 12:03 | v0.7.3: telemetria anônima do melhor nível por sessão (máximo + histograma) | versão 16 |
+| 12:05 | Análise agregada dos 3 perfis salvos (sem identificar ninguém): um jogador no **nível 22 sem nenhum renascimento** (14 sessões); outro no nível 11; **um saiu com 0 fusões** | leitura do DataStore via Open Cloud |
+| 12:04 | **v0.8**: renascimento mais atraente (mantém velocidade de spawn, espaços e Códice; aviso único "income x1.8 FOREVER"; botão pulsante; texto de confirmação claro) + guia da primeira fusão (dois meteoros iguais piscam até a primeira fusão) | smoke test PASS |

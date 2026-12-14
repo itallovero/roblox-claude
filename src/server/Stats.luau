@@ -21,7 +21,11 @@ local pending = {
 	sessionSeconds = 0,
 	sessionsEnded = 0,
 	clientErrors = 0,
+	bestTierSum = 0,
+	bestTierSamples = 0,
 }
+local maxBestTier = 0
+local tierHistogram: { [string]: number } = {}
 local errorSamples: { string } = {}
 
 local store: DataStore? = nil
@@ -38,6 +42,15 @@ function Stats.clientError(message: string)
 	if #errorSamples < 5 and not table.find(errorSamples, short) then
 		table.insert(errorSamples, short)
 	end
+end
+
+-- Records the best tier a player reached this run when their session ends (anonymous aggregate).
+function Stats.sessionBestTier(tier: number)
+	pending.bestTierSum += tier
+	pending.bestTierSamples += 1
+	maxBestTier = math.max(maxBestTier, tier)
+	local key = "t" .. tier
+	tierHistogram[key] = (tierHistogram[key] or 0) + 1
 end
 
 function Stats.add(field: string, amount: number?)
@@ -58,6 +71,10 @@ local function flush(globalCcu: number?)
 	local snapshot = table.clone(pending)
 	local samples = errorSamples
 	errorSamples = {}
+	local maxTier = maxBestTier
+	local hist = tierHistogram
+	maxBestTier = 0
+	tierHistogram = {}
 	for k in pending do
 		(pending :: any)[k] = 0
 	end
@@ -78,6 +95,15 @@ local function flush(globalCcu: number?)
 						if #d.errorSamples < 10 and not table.find(d.errorSamples, e) then
 							table.insert(d.errorSamples, e)
 						end
+					end
+				end
+				if maxTier > (d.maxBestTier or 0) then
+					d.maxBestTier = maxTier
+				end
+				if next(hist) then
+					d.bestTierHistogram = d.bestTierHistogram or {}
+					for k, v in hist do
+						d.bestTierHistogram[k] = (d.bestTierHistogram[k] or 0) + v
 					end
 				end
 				d.updatedAt = os.date("!%Y-%m-%dT%H:%M:%SZ")

@@ -43,3 +43,6 @@ Sem jogadores não há sinal para priorizar mudanças, e cada versão nova traz 
 
 ## D-012 · 2026-12-14 06:01Z · Primeiro renascimento no nível 12
 Primeiros dados reais: sessões médias de ~12 min, jogadores voltando, mas 0 renascimentos. O requisito cai de 15 para 12 (+1 por renascimento, inalterado). Exceção pontual ao congelamento D-011, justificada por dados.
+
+## D-013 · 2026-12-14 ~12:10Z · Renascimento como ganho + guia da primeira fusão
+Dados agregados dos perfis: um jogador elegível havia muito tempo (nível 22) não renasceu, sinal de que o renascimento parecia uma perda. Agora ele preserva a velocidade de spawn, e a UI comunica o ganho de forma clara. Um jogador novo saiu sem nenhuma fusão: dois meteoros iguais passam a piscar até a primeira fusão.
