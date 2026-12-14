@@ -73,7 +73,7 @@ Config.STORM_DURATION = 60
 Config.STORM_SPAWN_FACTOR = 0.4
 
 -- Rebirth
-Config.REBIRTH_BASE_TIER = 15 -- tier needed for first rebirth
+Config.REBIRTH_BASE_TIER = 12 -- tier needed for first rebirth (was 15; lowered on Day 4: 0 rebirths in ~2.5 h of real play)
 Config.REBIRTH_TIER_STEP = 1 -- each rebirth needs +1 tier
 Config.REBIRTH_BONUS = 1.8 -- income x1.8 per rebirth (multiplicative)
 

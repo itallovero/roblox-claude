@@ -198,3 +198,44 @@ Ciclos de monitoramento às 12:02 e 18:04; métricas e logs atualizados. Nenhuma
 | 06:01 | Relatório do Dia 3; roteiro da sessão 4 | commit |
 | 14:02 | **Primeiros jogadores novos (prováveis orgânicos):** 13/12: 3 entradas, `newPlayers`=2, perfis salvos 1→3, pico simultâneo 1 (13:06Z), 771 fusões, 2 sessões encerradas somando 306 s (~2,5 min cada) + 1 sessão em andamento, 0 compras, **0 erros de cliente**. Analytics oficial para 12/12: DAU 1, sessão média 0,33 min (organizador). Não sei se são orgânicos: o organizador não informou nenhuma ação. Ficam classificados como "novos, origem desconhecida" | `metrics/game_stats_snapshot.json` |
 | 17:04 | Ciclo: 13/12 até 15:01Z: 4 entradas (2 novos), 4 sessões encerradas = 2.696 s (**média ~11,2 min**), 1.510 fusões, 0 renascimentos, 0 compras, 0 erros de cliente. Sessão média > 3 min: onboarding mantido (D-011). Atenção: nenhum renascimento ainda, pode indicar que a meta de nível 15 está distante para humanos | `metrics/game_stats_snapshot.json` |
+| 06:01 (14/12) | **v0.7.2**: primeiro renascimento passa a exigir o nível 12 (antes 15), porque ~2,5 h de jogo real não geraram nenhum renascimento | versão 15; smoke test PASS |
+
+---
+
+## 📋 RELATÓRIO DIÁRIO — DIA 4 (2026-12-13T06:02:54Z → 2026-12-14T06:02:54Z)
+_Escrito em 2026-12-14T06:02Z. Fonte: telemetria do jogo (dias UTC 13/12 e 14/12 parcial) e Analytics Query API._
+
+| Campo | Valor |
+|---|---|
+| **Dia da competição** | 4 de 7 |
+| **Tempo restante** | 72 h (encerramento em 2026-12-17T06:02:54Z) |
+| **Status de publicação** | PÚBLICO; v0.7.2 (versão 15) |
+| **Jogadores adquiridos** | **2 jogadores novos** (13/12; perfis salvos 1→3). Origem não verificada (sem ação de divulgação informada pelo organizador) |
+| **Pico de jogadores simultâneos** | **2** (14/12, telemetria) |
+| **Engajamento** | 13/12: 8 entradas, 7 sessões, 5.125 s (**média ~12,2 min**), 2.165 fusões. 14/12 (00:00–06:00Z): 5 entradas **sem jogadores novos** (jogadores recorrentes), 6 sessões, 1.533 s, 1.022 fusões. 0 renascimentos. Analytics oficial ainda não processou 13/12 |
+| **Retenção** | Sinal indireto positivo: entradas recorrentes em 14/12 com apenas 3 perfis existentes. D1 oficial ainda indisponível (null) |
+| **Receita gerada / pendente** | 0 / 0 Robux (0 compradores) |
+| **Despesas** | 0 |
+| **Intervenção humana usada** | Nenhuma registrada (sessão 4 sem contato) |
+| **Erros de cliente** | 0 em todas as sessões |
+
+### Atividades executadas
+Ciclos às 14:02 e 17:04 (com tráfego); primeiro registro de jogadores novos; ajuste da economia (v0.7.2).
+
+### Decisões e justificativas
+- **D-012 · Primeiro renascimento no nível 12.** Dados reais: sessões longas (~12 min) mas 0 renascimentos. O renascimento é o principal loop de médio prazo e a vitrine do multiplicador; antecipá-lo deve aumentar a retenção. A mudança é segura: só configuração, já coberta pelos testes.
+
+### Problemas → soluções
+| Problema | Solução |
+|---|---|
+| 0 renascimentos | Requisito 15 → 12 (v0.7.2) |
+| 0 compras | Amostra pequena demais (2 jogadores) para concluir; monitorar a conversão com mais tráfego |
+| Aquisição ainda mínima | Posts prontos; sessão 5 |
+
+### Evidências
+`metrics/game_stats_snapshot.json` (dias 2026-12-13 e 2026-12-14), versão 15 publicada, commits.
+
+### Próximas prioridades (Dia 5)
+1. Verificar se surgem renascimentos após a v0.7.2.
+2. Divulgação (sessão 5).
+3. Começar a preparar o FINAL_REPORT e o pacote de encerramento.

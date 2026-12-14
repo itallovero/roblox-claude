@@ -40,3 +40,6 @@ Decisões (v0.4):
 
 ## D-011 · 2026-12-13 · Congelar features sem tráfego
 Sem jogadores não há sinal para priorizar mudanças, e cada versão nova traz risco de regressão no cliente (não testável via Open Cloud). Manter a v0.7.1, monitorar e concentrar esforço na aquisição e na preparação do encerramento.
+
+## D-012 · 2026-12-14 06:01Z · Primeiro renascimento no nível 12
+Primeiros dados reais: sessões médias de ~12 min, jogadores voltando, mas 0 renascimentos. O requisito cai de 15 para 12 (+1 por renascimento, inalterado). Exceção pontual ao congelamento D-011, justificada por dados.

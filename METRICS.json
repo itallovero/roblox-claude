@@ -4,13 +4,13 @@
     "start": "2026-12-10T06:02:54Z",
     "end": "2026-12-17T06:02:54Z"
   },
-  "last_updated": "2026-12-13T17:05:00Z",
+  "last_updated": "2026-12-14T06:02:00Z",
   "source": "Open Cloud responses; métricas de jogadores indisponíveis enquanto o jogo estiver privado",
   "published": true,
   "first_publish_at": "2026-12-10T16:24:13Z",
   "first_revenue_at": null,
   "unique_players": 2,
-  "peak_concurrent": 1,
+  "peak_concurrent": 2,
   "visits": null,
   "sessions": null,
   "avg_session_minutes": 11.2,
@@ -90,5 +90,17 @@
     "client_errors": 0,
     "peak_ccu": 1
   },
-  "avg_session_minutes_source": "Telemetria do jogo, 13/12 até 15:01Z"
+  "avg_session_minutes_source": "Telemetria do jogo, 13/12 até 15:01Z",
+  "day4_summary": {
+    "new_players": 2,
+    "joins_13": 8,
+    "sessions_13": 7,
+    "avg_session_min_13": 12.2,
+    "joins_14_partial": 5,
+    "returning_only_14": true,
+    "rebirths": 0,
+    "purchases": 0,
+    "client_errors": 0,
+    "peak_ccu": 2
+  }
 }
