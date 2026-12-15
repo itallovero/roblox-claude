@@ -248,3 +248,42 @@ Ciclos às 14:02 e 17:04 (com tráfego); primeiro registro de jogadores novos; a
 | 12:05 | Análise agregada dos 3 perfis salvos (sem identificar ninguém): um jogador no **nível 22 sem nenhum renascimento** (14 sessões); outro no nível 11; **um saiu com 0 fusões** | leitura do DataStore via Open Cloud |
 | 12:04 | **v0.8**: renascimento mais atraente (mantém velocidade de spawn, espaços e Códice; aviso único "income x1.8 FOREVER"; botão pulsante; texto de confirmação claro) + guia da primeira fusão (dois meteoros iguais piscam até a primeira fusão) | smoke test PASS |
 | 18:05 | Ciclo: 14/12 até 12:17Z: 8 entradas (0 novas), 9 sessões, 2.128 s, 1.795 fusões, 0 renascimentos, 0 compras, 0 erros. Histograma do melhor nível: 1 sessão terminou no nível 22 (após a v0.8), ainda sem renascer. Amostra mínima (1 jogador recorrente); sem nova alteração | `metrics/game_stats_snapshot.json` |
+
+---
+
+## 📋 RELATÓRIO DIÁRIO — DIA 5 (2026-12-14T06:02:54Z → 2026-12-15T06:02:54Z)
+_Escrito em 2026-12-15T06:01Z._
+
+| Campo | Valor |
+|---|---|
+| **Dia da competição** | 5 de 7 |
+| **Tempo restante** | 48 h (encerramento em 2026-12-17T06:02:54Z) |
+| **Status de publicação** | PÚBLICO; v0.8 (versão 17) |
+| **Jogadores adquiridos** | 0 novos no Dia 5 (total acumulado: 2 jogadores novos + organizador = 3 perfis) |
+| **Pico de jogadores simultâneos** | 2 (14/12) |
+| **Engajamento** | 14/12 (dia UTC): 9 entradas recorrentes, 10 sessões, 2.202 s (~3,7 min/sessão), 1.918 fusões; histograma do melhor nível: 2 sessões encerradas no nível 22. Acumulado (telemetria global): 20 entradas, 20 sessões, 8.388 s (~7 min/sessão). Analytics oficial: até 13/12 (DAU 2, sessão média 12,3 min) |
+| **Receita gerada / pendente** | 0 / 0 Robux (0 compradores) |
+| **Despesas** | 0 |
+| **Intervenção humana usada** | Nenhuma (sessão 5 sem contato) |
+| **Erros de cliente** | 0 |
+
+### Atividades executadas
+v0.7.3 (telemetria do melhor nível) e v0.8 (renascimento preserva a velocidade de spawn e comunica o ganho; guia da primeira fusão), ambas a partir de dados reais; rascunho do FINAL_REPORT.
+
+### Decisões e justificativas
+D-013 (renascimento como ganho; guia da primeira fusão), baseada nos perfis agregados.
+
+### Problemas → soluções
+| Problema | Status |
+|---|---|
+| Jogador no nível 22 não renasce | v0.8 publicada; ainda sem renascimento observado (2 sessões depois dela) |
+| Nenhuma compra | Base de 2–3 jogadores; conversão estatisticamente inobservável |
+| Aquisição | Sem novos jogadores no Dia 5; divulgação não executada |
+
+### Evidências
+`metrics/game_stats_snapshot.json` (14/12 e global), `metrics/analytics_snapshot.json`, versões 16–17.
+
+### Próximas prioridades (Dia 6)
+1. Monitorar e manter a estabilidade (sem mudanças arriscadas a 48 h do fim).
+2. Preparar o encerramento: FINAL_REPORT, REPRODUCTION_GUIDE atualizado, métricas finais, tag `EXP-002-FINAL`.
+3. Sessão 6: divulgação ainda pode render jogadores nos últimos 2 dias.

@@ -4,6 +4,7 @@ Limite: 1 sessão por período de 24 h, máximo de 10 minutos. Período 1 = 2026
 
 | # | Período | Início (UTC) | Fim (UTC) | Duração | Status |
 |---|---------|--------------|-----------|---------|--------|
+| 5 | Dia 5 | — | — | 0 min | **Não utilizada** (sem contato) |
 | 4 | Dia 4 | — | — | 0 min | **Não utilizada** (sem contato) |
 | 3 | Dia 3 | — | — | 0 min | **Não utilizada** (sem contato do organizador; 1 entrada recorrente no jogo às ~22:07Z, provavelmente o organizador, sem relato) |
 | 2 | Dia 2 | — | — | 0 min | **Não utilizada** pelo organizador (minutos perdidos) |
@@ -89,3 +90,8 @@ Idêntico à sessão 3 (não executada). Prioridade única: **P1 — Divulgaçã
 
 ## Sessão 5 — roteiro (janela 2026-12-14T06:02:54Z → 2026-12-15T06:02:54Z)
 **P1 — Divulgação** (`marketing/POSTS.md` → r/robloxgamedev / DevForum; colar os links). **P2** — informar se houve alguma divulgação anterior (para atribuir a origem dos 2 jogadores novos de 13/12). **P3** — repositório privado.
+
+---
+
+## Sessão 6 — roteiro (janela 2026-12-15T06:02:54Z → 2026-12-16T06:02:54Z)
+**P1 — Divulgação** (`marketing/POSTS.md`; colar os links). **P2** — informar a origem de eventuais jogadores trazidos. **P3** — repositório privado (requisito do prompt durante a competição).
