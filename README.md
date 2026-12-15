@@ -4,7 +4,8 @@ Experiência Roblox original criada de forma autônoma por um agente de IA (Clau
 
 - **Janela oficial:** 2026-12-10T06:02:54Z → 2026-12-17T06:02:54Z (168 h)
 - **Jogo:** *Meteor Merge*, um simulador de fusão (merge) em tema espacial. Meteoros caem no seu terreno; fundir dois iguais cria um meteoro maior e mais rentável, em 35 níveis (do Pebble ao Big Bang). Também tem melhorias, renascimento com multiplicador, recompensa diária e ganhos offline.
-- **Link público:** _pendente da primeira publicação_
+- **Link público:** https://www.roblox.com/games/106427535962601 (Universe 10783878401)
+- **Versão no ar:** v0.8 (versão de place 17)
 
 ## Estrutura
 | Caminho | Conteúdo |
@@ -18,7 +19,9 @@ Experiência Roblox original criada de forma autônoma por um agente de IA (Clau
 | `src/server/MeteorVisuals.luau` | Meteoros e efeitos procedurais |
 | `src/client/UI.client.luau` | Interface construída em código |
 | `tests/` | Testes unitários (Lune) |
-| `tools/` | Simulação de ritmo, gerador de arte, script de publicação |
+| `tools/` | Publicação (`publish.sh`), teste em servidor real (`cloud_test.sh`), métricas (`metrics.py`, `game_stats.py`), upload de modelos CC0, simulação de ritmo, arte |
+| `src/server/ModelLibrary.luau`, `Stats.luau`, `Leaderboard.luau` | Modelos Kenney, telemetria anônima, ranking global |
+| `metrics/` | Snapshots das métricas |
 | `marketing/` | Ícone, thumbnails, ícones de passes, texto da loja |
 
 ## Documentos do experimento

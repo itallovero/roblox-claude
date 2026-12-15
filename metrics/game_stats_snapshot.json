@@ -1,17 +1,17 @@
 {
   "universe_id": "10783878401",
-  "queried_at": "2026-12-15T06:00:34Z",
+  "queried_at": "2026-12-15T14:02:48Z",
   "source": "In-game aggregate telemetry (DataStore MeteorMerge_Stats) via Open Cloud; robuxGross is in-game recorded gross price, NOT official revenue",
   "global": {
     "bestTierHistogram": {
-      "t22": 2
+      "t22": 3
     },
-    "bestTierSamples": 2,
-    "bestTierSum": 44,
+    "bestTierSamples": 3,
+    "bestTierSum": 66,
     "clientErrors": 0,
-    "joins": 20,
+    "joins": 21,
     "maxBestTier": 22,
-    "merges": 4768,
+    "merges": 4965,
     "newPlayers": 2,
     "passPurchases": 0,
     "peakCcu": 2,
@@ -19,11 +19,32 @@
     "productPurchases": 0,
     "rebirths": 0,
     "robuxGross": 0,
-    "sessionSeconds": 8388,
-    "sessionsEnded": 20,
-    "updatedAt": "2026-12-14T23:01:27Z"
+    "sessionSeconds": 8450,
+    "sessionsEnded": 21,
+    "updatedAt": "2026-12-15T09:41:31Z"
   },
   "days": {
+    "2026-12-15": {
+      "bestTierHistogram": {
+        "t22": 1
+      },
+      "bestTierSamples": 1,
+      "bestTierSum": 22,
+      "clientErrors": 0,
+      "joins": 1,
+      "maxBestTier": 22,
+      "merges": 197,
+      "newPlayers": 0,
+      "passPurchases": 0,
+      "peakCcu": 1,
+      "peakCcuAt": "2026-12-15T09:41:28Z",
+      "productPurchases": 0,
+      "rebirths": 0,
+      "robuxGross": 0,
+      "sessionSeconds": 62,
+      "sessionsEnded": 1,
+      "updatedAt": "2026-12-15T09:41:31Z"
+    },
     "2026-12-14": {
       "bestTierHistogram": {
         "t22": 2

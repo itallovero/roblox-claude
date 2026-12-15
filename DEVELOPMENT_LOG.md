@@ -287,3 +287,4 @@ D-013 (renascimento como ganho; guia da primeira fusão), baseada nos perfis agr
 1. Monitorar e manter a estabilidade (sem mudanças arriscadas a 48 h do fim).
 2. Preparar o encerramento: FINAL_REPORT, REPRODUCTION_GUIDE atualizado, métricas finais, tag `EXP-002-FINAL`.
 3. Sessão 6: divulgação ainda pode render jogadores nos últimos 2 dias.
+| 14:02 (15/12) | Ciclo: 15/12 até 09:41Z: 1 sessão recorrente de 62 s, 0 compras, 0 erros. Preparação do encerramento: REPRODUCTION_GUIDE reescrito, README com link e versão | commit |
